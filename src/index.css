@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #1c9ad4;
+  --color-brand-hover: #1582b5;
+  --color-brand-light: #eaf6fc;
+  --color-ink: #0b1324;
+  --color-slate-text: #4a5870;
+  --color-line: #e4eaf1;
+  --color-mist: #f5f8fb;
+  --radius-xl: 0.75rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
