@@ -65,7 +65,7 @@ export default function Footer() {
             <h4 className="font-bold text-ink mb-4 text-sm">Our products</h4>
             <ul className="space-y-2 text-sm text-slate-text">
               {['Textify', 'Cloud Call', 'Robo Call Pakistan', 'Branded SMS Pakistan', 'Smart AI Lead System', 'ISP Boost', 'Survey Splash', 'Order Delivery Management', 'Easy ISP Billing'].map((link, i) => (
-                <li key={i}><Link to="#" className="hover:text-brand">{link}</Link></li>
+                <li key={i}><Link to={link === 'Branded SMS Pakistan' ? '/products/branded-sms-pakistan' : '#'} className="hover:text-brand">{link}</Link></li>
               ))}
             </ul>
           </div>
