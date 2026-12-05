@@ -1,0 +1,311 @@
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { ArrowRight, User, Layers, Globe, Quote, Eye, Target, MessageSquare, Wrench, FileText, Heart, ArrowUpRight, CheckCircle, Star, ShoppingBag, Shield } from 'lucide-react';
+
+export default function AboutUs() {
+  return (
+    <>
+      <Helmet>
+        <title>About Us | Wixerp</title>
+      </Helmet>
+
+      {/* 1. HERO SECTION */}
+      <section className="relative bg-[#f0f9ff] py-20 md:py-28 border-b border-line overflow-hidden">
+        {/* Background Grid Pattern */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.3]" style={{ backgroundImage: `linear-gradient(to right, #e4eaf1 1px, transparent 1px), linear-gradient(to bottom, #e4eaf1 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+        
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 text-center">
+          <div className="inline-flex items-center gap-3 mb-6 bg-white border border-line px-4 py-1.5 rounded-full shadow-sm">
+            <div className="w-4 h-4 bg-brand rounded-sm flex items-center justify-center text-white text-[8px] font-bold">h3</div>
+            <span className="text-[11px] font-bold tracking-widest text-slate-text uppercase">About H3 Technologies</span>
+          </div>
+          
+          <h1 className="text-4xl md:text-6xl font-semibold text-ink leading-[1.1] mb-6 tracking-tight">
+            Real people building <br/> software <span className="text-brand">businesses rely on</span>
+          </h1>
+          
+          <p className="text-[16px] md:text-[18px] text-slate-text leading-relaxed max-w-2xl mx-auto mb-8">
+            We started in 2010 with a small team and a simple idea: build things that actually help the business using them. 16 years later, that is still how we work.
+          </p>
+
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            <Link to="#" className="bg-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-brand-hover transition-colors">
+              Talk to our team <ArrowRight size={16} />
+            </Link>
+            <Link to="#" className="bg-white border border-line text-ink px-6 py-3 rounded-full font-semibold hover:bg-mist transition-colors">
+              See our work
+            </Link>
+            <Link to="#" className="bg-white border border-line text-ink px-6 py-3 rounded-full font-semibold hover:bg-mist transition-colors">
+              Company profile
+            </Link>
+          </div>
+
+          {/* Partner Logos */}
+          <div className="flex flex-wrap justify-center items-center gap-8 opacity-70">
+             <div className="flex items-center gap-2 grayscale hover:grayscale-0 transition-all"><span className="text-xl font-bold">Meta</span><span className="text-[10px] leading-tight font-medium">Business Partner</span></div>
+             <div className="flex items-center gap-2 grayscale hover:grayscale-0 transition-all"><span className="text-xl font-bold">Shopify</span><span className="text-[10px] leading-tight font-medium">Select Partner</span></div>
+             <div className="flex items-center gap-2 grayscale hover:grayscale-0 transition-all"><span className="text-xl font-bold">PSEB</span><span className="text-[10px] leading-tight font-medium">Registered</span></div>
+             <div className="flex items-center gap-2 grayscale hover:grayscale-0 transition-all"><span className="text-xl font-bold">P@SHA</span><span className="text-[10px] leading-tight font-medium">Member</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. STATS BAR */}
+      <section className="relative z-20 -mt-10 mb-20">
+        <div className="max-w-4xl mx-auto px-4 md:px-8">
+          <div className="bg-white border border-line rounded-2xl shadow-lg grid grid-cols-2 md:grid-cols-4 divide-x divide-line overflow-hidden">
+            <div className="p-6 text-center"><p className="text-3xl font-bold text-ink mb-1">16+</p><p className="text-[11px] text-slate-text">Years building software</p></div>
+            <div className="p-6 text-center"><p className="text-3xl font-bold text-ink mb-1">5000+</p><p className="text-[11px] text-slate-text">Businesses use our work</p></div>
+            <div className="p-6 text-center"><p className="text-3xl font-bold text-ink mb-1">25+</p><p className="text-[11px] text-slate-text">Own Shopify apps</p></div>
+            <div className="p-6 text-center"><p className="text-3xl font-bold text-ink mb-1">486+</p><p className="text-[11px] text-slate-text">Merchant reviews, 4.9 average</p></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. OUR STORY (TIMELINE) */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          {/* Left Heading */}
+          <div className="lg:col-span-4">
+            <div className="sticky top-24">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-8 h-[2px] bg-brand"></div>
+                <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our Story</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight mb-6">
+                From a small team to <br/> clients around the world
+              </h2>
+              <p className="text-[15px] text-slate-text leading-relaxed">
+                We never set out to be the biggest agency. We wanted to be the one clients keep calling back. Most of our growth came from exactly that: one good project leading to the next, and clients telling their friends.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Timeline */}
+          <div className="lg:col-span-8 relative">
+            <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-line"></div>
+            
+            <div className="space-y-8">
+              {[
+                { year: "2010", title: "It started with websites", desc: "H3 Technologies began as a small team building websites and software for local businesses. We picked up the phone when clients needed us, and that habit stuck.", icon: User },
+                { year: "THEN", title: "Our work grew with our clients", desc: "Clients asked for more, so we learned more: online stores, web apps, mobile apps, ERPs and cloud setups. Most of what we can do today, we learned because a client trusted us with it.", icon: Layers },
+                { year: "THEN", title: "Partners with Meta and Shopify", desc: "We became a Meta Business Partner and a Shopify Select Partner, and started publishing our own Shopify apps. Today there are 25+ of them, used by stores around the world.", icon: Globe },
+                { year: "THEN", title: "We started running our own products", desc: "Textify, Cloud Call, Robo Call Pakistan, Branded SMS Pakistan, ISP Boost and more. Running software every day taught us what really matters after launch.", icon: Layers },
+                { year: "TODAY", title: "One team, four offices", desc: "Houston, Dubai, Karachi and Lahore. More than 5000 businesses use our work, and some of our people sit inside client teams as dedicated staff.", icon: Globe },
+              ].map((item, i) => (
+                <div key={i} className="relative pl-16">
+                  {/* Timeline Icon */}
+                  <div className={`absolute left-0 top-2 w-12 h-12 rounded-full bg-white border-2 ${item.year === 'TODAY' ? 'border-brand text-brand' : 'border-line text-slate-text'} flex items-center justify-center z-10 shadow-sm`}>
+                    <item.icon size={20} />
+                  </div>
+                  {/* Card */}
+                  <div className={`border ${item.year === 'TODAY' ? 'border-brand/30 shadow-md' : 'border-line shadow-sm'} rounded-2xl p-6 bg-white`}>
+                    <p className={`text-[11px] font-bold uppercase mb-2 ${item.year === 'TODAY' ? 'text-brand' : 'text-slate-text'}`}>{item.year}</p>
+                    <h3 className="text-[18px] font-bold text-ink mb-2">{item.title}</h3>
+                    <p className="text-[14px] text-slate-text leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. CEO MESSAGE */}
+      <section className="py-16 bg-[#f0f9ff] border-y border-line">
+        <div className="max-w-5xl mx-auto px-4 md:px-8">
+          <div className="bg-white border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row gap-10 items-center">
+            <div className="w-full md:w-[300px] shrink-0">
+              <div className="aspect-[4/5] bg-mist rounded-2xl overflow-hidden relative">
+                 {/* Image Placeholder */}
+                 <div className="absolute inset-0 flex items-center justify-center text-slate-text text-sm font-medium bg-slate-200">CEO Image</div>
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-8 h-[2px] bg-brand"></div>
+                <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">A message from our CEO</span>
+              </div>
+              <Quote size={32} className="text-brand/30 mb-4" />
+              <p className="text-[16px] text-slate-text leading-relaxed mb-4 italic">
+                "When we started H3 in 2010, the goal was simple: build software that actually helps the business using it, and be there when clients need us. That has not changed. What has changed is how far our work now travels, from websites and Shopify stores for brands abroad to our own products that thousands of businesses use every day."
+              </p>
+              <p className="text-[16px] text-slate-text leading-relaxed mb-8 italic">
+                "I am proud of the team we have built in Karachi and Lahore. They learn fast, speak plainly and care about the result as much as the client does. Whether you are starting a project, joining our team or partnering with us, you will find people who keep their word and stay long after launch. Thank you for trusting us."
+              </p>
+              <div className="flex items-center justify-between border-t border-line pt-4">
+                <div>
+                  <p className="text-[15px] font-bold text-ink">Muhammad Hamid Ejaz</p>
+                  <p className="text-[13px] text-slate-text">Chief Executive Officer, H3 Technologies</p>
+                </div>
+                <div className="w-8 h-8 rounded bg-[#0a66c2] flex items-center justify-center text-white cursor-pointer hover:bg-blue-700"><span className="text-[12px] font-bold">in</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. VISION & MISSION */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[#f8fafc] border border-line rounded-3xl p-8 relative overflow-hidden">
+            <div className="absolute -top-4 -right-4 w-24 h-24 bg-brand/5 rounded-full"></div>
+            <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-6"><Eye size={20} className="text-brand" /></div>
+            <p className="text-[11px] font-bold text-brand uppercase tracking-wider mb-2">Our Vision</p>
+            <h3 className="text-xl font-bold text-ink mb-3">Technology every business can rely on</h3>
+            <p className="text-[14px] text-slate-text leading-relaxed">A world where any business, big or small, anywhere, can use great software to serve its customers better, without needing a large tech team of its own.</p>
+          </div>
+          <div className="bg-[#f8fafc] border border-line rounded-3xl p-8 relative overflow-hidden">
+            <div className="absolute -top-4 -right-4 w-24 h-24 bg-brand/5 rounded-full"></div>
+            <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-6"><Target size={20} className="text-brand" /></div>
+            <p className="text-[11px] font-bold text-brand uppercase tracking-wider mb-2">Our Mission</p>
+            <h3 className="text-xl font-bold text-ink mb-3">Build it well, run it well, stay after launch</h3>
+            <p className="text-[14px] text-slate-text leading-relaxed">We build websites, Shopify stores, apps and our own products that solve real problems, explain things plainly, and keep supporting our clients long after go-live.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. WHAT WE BELIEVE (VALUES) */}
+      <section className="py-20 bg-[#f0f9ff] border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-3 mb-4"><div className="w-6 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we believe</span></div>
+            <h2 className="text-3xl md:text-5xl font-semibold text-ink leading-tight mb-4">A few things we <br/> never compromise on</h2>
+            <p className="text-[15px] text-slate-text">These are not posters on a wall. They are the reasons clients stay with us.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { num: "01", title: "Say it plainly", desc: "No jargon and no hiding problems. If something will take longer or cost more, you hear it from us first.", icon: MessageSquare },
+              { num: "02", title: "Build it to last", desc: "We write software we would be happy to maintain ourselves, because very often we do.", icon: Wrench },
+              { num: "03", title: "Spend your money like ours", desc: "We suggest the simplest thing that works. Sometimes that means telling you not to build something.", icon: FileText },
+              { num: "04", title: "Stay after launch", desc: "Launch day is the start. Some clients have been with us for years, and that is the part we are proudest of.", icon: Heart },
+            ].map((item, i) => (
+              <div key={i} className="bg-white border border-line rounded-2xl p-6 shadow-sm">
+                <div className="flex justify-between items-start mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center"><item.icon size={18} className="text-brand" /></div>
+                  <span className="text-[12px] font-bold text-slate-text">{item.num}</span>
+                </div>
+                <h4 className="text-[15px] font-bold text-ink mb-2">{item.title}</h4>
+                <p className="text-[13px] text-slate-text leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. OUR PRODUCTS */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our Products</span></div>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight mb-4">Software we build <br/> and run ourselves</h2>
+          <p className="text-[15px] text-slate-text mb-10 max-w-2xl">They run every day for businesses of all sizes. On Shopify alone we publish 25+ apps with a 4.9 average rating.</p>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { name: "Textify", desc: "One inbox for every customer conversation", icon: MessageSquare, color: "bg-orange-100 text-orange-600" },
+              { name: "Cloud Call", desc: "Your whole call center, in the browser", icon: Globe, color: "bg-blue-100 text-blue-600" },
+              { name: "Robo Call Pakistan", desc: "Automated voice calls that reach every customer", icon: Globe, color: "bg-blue-100 text-blue-600" },
+              { name: "Branded SMS Pakistan", desc: "Pakistan's easy branded SMS marketing and automation service", icon: MessageSquare, color: "bg-cyan-100 text-cyan-600" },
+              { name: "Smart AI Lead System", desc: "AI lead management for sales teams", icon: Target, color: "bg-indigo-100 text-indigo-600" },
+              { name: "ISP Boost", desc: "The complete RADIUS and business platform for ISPs", icon: Globe, color: "bg-blue-100 text-blue-600" },
+              { name: "Survey Splash", desc: "Collect and act on customer feedback", icon: CheckCircle, color: "bg-teal-100 text-teal-600" },
+              { name: "Order Delivery Management", desc: "Run your own deliveries with less effort", icon: ShoppingBag, color: "bg-blue-100 text-blue-600" },
+              { name: "Easy ISP Billing", desc: "Billing made simple for internet providers", icon: Shield, color: "bg-slate-100 text-slate-600" },
+            ].map((item, i) => (
+              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-brand transition-colors bg-white group">
+                <div className={`w-10 h-10 rounded-xl ${item.color} flex items-center justify-center shrink-0`}><item.icon size={18} /></div>
+                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-brand">{item.name}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
+                <ArrowUpRight size={16} className="text-slate-text group-hover:text-brand shrink-0" />
+              </Link>
+            ))}
+          </div>
+          <div className="mt-6">
+            <Link to="#" className="border border-line px-6 py-3 rounded-xl flex items-center gap-3 bg-[#f0f9ff] w-fit hover:border-brand transition-colors">
+              <div className="flex -space-x-2">
+                {[1,2,3,4].map(n => <div key={n} className="w-6 h-6 rounded-full bg-brand border-2 border-white"></div>)}
+              </div>
+              <span className="text-[13px] font-bold text-ink">25+ Shopify apps</span>
+              <ArrowRight size={16} className="text-brand" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. WHERE WE ARE (MAP) */}
+      <section className="py-20 bg-[#f8fafc] border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+          <div className="flex items-center justify-center gap-3 mb-4"><div className="w-6 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Where we are</span></div>
+          <h2 className="text-3xl md:text-5xl font-semibold text-ink leading-tight mb-4">Four offices, one team</h2>
+          <p className="text-[15px] text-slate-text max-w-2xl mx-auto mb-12">Clients work with us from anywhere. Between our offices we cover US, Gulf and Pakistan working hours.</p>
+          
+          <div className="relative w-full max-w-4xl mx-auto h-[300px] bg-[#e5e5e5] rounded-2xl overflow-hidden opacity-80 flex items-center justify-center border border-line">
+             <span className="text-slate-text font-medium">World Map Graphic with Location Dots</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. BRANDS & REVIEWS */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+          <div className="flex items-center justify-center gap-3 mb-4"><div className="w-6 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">People we work with</span></div>
+          <h2 className="text-3xl md:text-5xl font-semibold text-ink leading-tight mb-12">Brands that trust us <br/> with their business</h2>
+          
+          {/* Brand Logos */}
+          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 mb-16 opacity-60">
+            <span className="text-xl font-bold">EARTHLY SOUL</span>
+            <span className="text-xl font-bold">ZENVY</span>
+            <span className="text-xl font-bold">SNAPLET</span>
+            <span className="text-xl font-bold">RONIN</span>
+            <span className="text-xl font-bold">K-Linen</span>
+            <span className="text-xl font-bold">LAAM</span>
+            <span className="text-xl font-bold">ALDO</span>
+            <span className="text-xl font-bold">Shomi</span>
+            <span className="text-xl font-bold">WALKEAZE</span>
+            <span className="text-xl font-bold">Zubaida's</span>
+          </div>
+
+          {/* Reviews */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            {[
+              { text: '"Working with H3 Technologies was a great experience from start to finish. They took the time to understand exactly what I needed, communicated clearly throughout, and delivered a polished, professional result that exceeded my expectations."', author: "EarthlySoul Elements", location: "United States" },
+              { text: '"This has been a great experience. ...The communication has been excellent. I love every aspect of the work that has been done to my site. I will be using them again."', author: "Fusion Gourmet LLC", location: "United States" },
+              { text: '"They have great services with KYC and Robocall confirmation on top of the list. It has greatly helped in our order confirmation which used to be a hassle before but with H3, it\'s been quite smooth."', author: "ALDO", location: "Pakistan" },
+            ].map((review, i) => (
+              <div key={i} className="bg-white border border-line rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <Quote size={24} className="text-brand/20 mb-3" />
+                  <div className="flex gap-1 mb-3">{[1,2,3,4,5].map(s => <Star key={s} size={12} className="fill-yellow-400 text-yellow-400" />)}</div>
+                  <p className="text-[13px] text-ink leading-relaxed mb-6">{review.text}</p>
+                </div>
+                <div className="border-t border-line pt-4"><p className="text-[13px] font-bold text-ink">{review.author} <span className="text-slate-text font-normal">· {review.location}</span></p></div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center"><Link to="#" className="text-[14px] font-semibold text-brand hover:underline">Read our case studies &rarr;</Link></div>
+        </div>
+      </section>
+
+      {/* 10. CTA */}
+      <section className="py-20 px-4 md:px-8 bg-white">
+        <div className="max-w-7xl mx-auto bg-[#1c9ad4] rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Let's build something together</h2>
+            <p className="text-white/90 text-lg leading-relaxed">
+              Tell us about your business and what you want to get done. A real person from our team will read it and reply.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-4 shrink-0">
+            <button className="bg-white text-brand px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors">
+              Get a free consultation <ArrowRight size={18} />
+            </button>
+            <button className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">
+              info@h3techs.com
+            </button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

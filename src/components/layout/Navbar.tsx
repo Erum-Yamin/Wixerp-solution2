@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import logo from '../../assets/logo.jpg';
+import logo from '../../assets/logo.jpg'; // <-- Apna path check kar lena
 import { 
   ChevronDown, ArrowRight, Menu, X, Phone, Mail, 
-  ShoppingCart, Monitor, Layers, Smartphone, Settings, Box,
-  Target, Users, FileText, Briefcase, Calendar, BookOpen, CheckCircle, Cloud, Megaphone, Wrench, MessageSquare, MessageCircle, Globe, Shield
+  ShoppingCart, Monitor, Layers, Smartphone, Settings, Users, FileText
 } from 'lucide-react';
 
 // --- DROPDOWN DATA ---
@@ -20,86 +19,20 @@ const servicesTabs = [
       { title: "E-Commerce", desc: "Online stores that sell and scale", icon: ShoppingCart, link: "/ecommerce-development" },
       { title: "ERP Solutions", desc: "Custom ERPs built around how you work", icon: Settings, link: "/erp-solutions" },
     ]
-  },
-  {
-    id: 'growth',
-    name: 'Growth and Operations',
-    items: [
-      { title: "Creative Services", desc: "Brand, UI/UX and visuals that stand out", icon: Box, link: "#" },
-      { title: "Digital Marketing", desc: "SEO, Google Ads and Meta Ads", icon: Megaphone, link: "#" },
-      { title: "Website Optimization", desc: "Faster pages, better rankings", icon: Monitor, link: "#" },
-      { title: "Cloud Services", desc: "Secure, scalable hosting and DevOps", icon: Cloud, link: "#" },
-      { title: "Voice Services", desc: "Cloud calling, IVR and robo calls", icon: Phone, link: "#" },
-    ]
-  },
-  {
-    id: 'teams',
-    name: 'Dedicated Teams',
-    items: [
-      { title: "Staff Augmentation", desc: "Experts for any service, full time in your team", icon: Users, link: "#" },
-      { title: "Build a project with us", desc: "We plan, build, launch and support it", icon: Wrench, link: "#" },
-      { title: "Free website report", desc: "Check your site's SEO, speed and mobile basics", icon: FileText, link: "#" },
-    ]
-  }
-];
-
-// Products ke liye naya data
-const productTabs = [
-  {
-    id: 'main',
-    name: 'Main Products',
-    items: [
-      { title: "Textify", desc: "WhatsApp Business API, team inbox and AI agents", icon: MessageSquare, link: "/products/textify" },
-      { title: "Cloud Call", desc: "Cloud phone system and call-center platform", icon: Phone, link: "/products/cloud-call" },
-      { title: "Robo Call Pakistan", desc: "Voice OTPs, alerts, broadcasts and IVR", icon: Mail, link: "/products" },
-      { title: "Branded SMS Pakistan", desc: "Programmable SMS under your brand name", icon: FileText, link: "/products/branded-sms-pakistan" },
-      { title: "Smart AI Lead System", desc: "AI lead management for sales teams", icon: Users, link: "/products" },
-      { title: "ISP Boost", desc: "RADIUS and billing platform for ISPs", icon: Settings, link: "/products" },
-      { title: "Survey Splash", desc: "Collect and manage customer feedback", icon: CheckCircle, link: "/products" },
-      { title: "Order Delivery Management", desc: "Better ecommerce order delivery", icon: Box, link: "/products" },
-      { title: "Easy ISP Billing", desc: "Billing management for ISPs", icon: Briefcase, link: "/products" },
-    ]
-  },
-  {
-    id: 'plugins',
-    name: 'WordPress Plugins',
-    items: [
-      { title: "Branded SMS Pakistan", desc: "Branded SMS from WooCommerce and WordPress", icon: MessageCircle, link: "/products/branded-sms-pakistan" },
-      { title: "Robo IVR Pakistan", desc: "Interactive voice response for WooCommerce", icon: Phone, link: "/products" },
-    ]
-  },
-  {
-    id: 'shopify',
-    name: 'Shopify Apps',
-    items: [
-      { title: "Whatomation", desc: "Automated WhatsApp order notifications", icon: MessageCircle, link: "/products" },
-      { title: "Textify", desc: "Order updates on the official WhatsApp Business API", icon: MessageSquare, link: "/products/textify" },
-      { title: "Order Tracking Notifier", desc: "Branded tracking page and real-time status alerts", icon: Globe, link: "/products" },
-      { title: "KYC | Know Your Customer", desc: "Spot risky buyers and control checkout options", icon: Shield, link: "/products" },
-      { title: "Complaint Guru", desc: "Real-time customer complaint management", icon: FileText, link: "/products" },
-      { title: "Parcel Proof Video", desc: "Record every order as it's packed, linked to the order", icon: Box, link: "/products" },
-    ]
   }
 ];
 
 const companyData = [
-  { title: "About us", desc: "Our story, values and offices", icon: Users, link: "#" },
-  { title: "Company profile", desc: "Who we are, what we build and our results", icon: FileText, link: "#" },
-  { title: "Certifications", desc: "Shopify Select, Meta and Built for Shopify", icon: CheckCircle, link: "#" },
-  { title: "Events", desc: "Where to meet our team in person", icon: Calendar, link: "#" },
-  { title: "Life at Wixerp", desc: "Our culture, team and moments together", icon: Target, link: "#" },
-  { title: "Careers", desc: "Join the Wixerp team", icon: Briefcase, link: "#" },
-  { title: "Blogs", desc: "Guides on Shopify, WhatsApp, AI and growth", icon: BookOpen, link: "#" },
+  { title: "About us", desc: "Our story, values and offices", icon: Users, link: "/about-us" },
+  { title: "Company profile", desc: "Who we are, what we build and our results", icon: FileText, link: "/company-profile" },
 ];
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [activeServiceTab, setActiveServiceTab] = useState('development');
-  const [activeProductTab, setActiveProductTab] = useState('main'); // Naya state Products ke liye
 
   const currentServiceTab = servicesTabs.find(t => t.id === activeServiceTab) || servicesTabs[0];
-  const currentProductTab = productTabs.find(t => t.id === activeProductTab) || productTabs[0];
 
   return (
     <div className="w-full flex flex-col sticky top-0 z-50">
@@ -149,34 +82,6 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* PRODUCTS DROPDOWN (UPDATED) */}
-            <div className="relative group" onMouseEnter={() => setActiveDropdown('products')} onMouseLeave={() => setActiveDropdown(null)}>
-              <button className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4">
-                Products <ChevronDown size={14} className={`transition-transform ${activeDropdown === 'products' ? 'rotate-180' : ''}`} />
-              </button>
-              {activeDropdown === 'products' && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] bg-white border border-line rounded-2xl shadow-2xl flex overflow-hidden z-50">
-                  <div className="w-[220px] bg-[#f8fafc] border-r border-line py-4 flex flex-col shrink-0">
-                    {productTabs.map((tab) => (
-                      <button key={tab.id} onMouseEnter={() => setActiveProductTab(tab.id)} className={`text-left px-5 py-3.5 text-[13px] font-medium flex items-center justify-between transition-colors ${activeProductTab === tab.id ? 'bg-white text-brand border-r-2 border-brand' : 'text-slate-text hover:bg-white/60'}`}>
-                        {tab.name}
-                        {activeProductTab === tab.id && <ArrowRight size={14} />}
-                      </button>
-                    ))}
-                  </div>
-                  <div className="flex-1 p-5 grid grid-cols-3 gap-x-4 gap-y-6">
-                    {currentProductTab.items.map((item, i) => (
-                      <Link key={i} to={item.link} className="group/item flex flex-col justify-start p-2 hover:bg-mist rounded-lg transition-colors bg-white">
-                        <div className="w-9 h-9 rounded-lg bg-brand-light flex items-center justify-center shrink-0 mb-3"><item.icon size={18} className="text-brand" /></div>
-                        <div><h4 className="text-[13px] font-bold text-ink group-hover/item:text-brand mb-1">{item.title}</h4><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p></div>
-                      </Link>
-                    ))}
-                    <div className="col-span-3 border-t border-line pt-4 mt-1"><Link to="/products" className="text-[13px] font-bold text-brand flex items-center gap-2 hover:underline">All products <ArrowRight size={14} /></Link></div>
-                  </div>
-                </div>
-              )}
-            </div>
-
             {/* Company Dropdown */}
             <div className="relative group" onMouseEnter={() => setActiveDropdown('company')} onMouseLeave={() => setActiveDropdown(null)}>
               <button className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4">Company <ChevronDown size={14} className={`transition-transform ${activeDropdown === 'company' ? 'rotate-180' : ''}`} /></button>
@@ -192,11 +97,11 @@ export default function Navbar() {
               )}
             </div>
 
-            <Link to="/contact" className="text-sm font-medium text-ink hover:text-brand py-4">Contact</Link>
+            <Link to="/contact-us" className="text-sm font-medium text-ink hover:text-brand py-4">Contact</Link>
           </nav>
 
           <div className="hidden lg:block shrink-0">
-            <Link to="/contact" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors flex items-center gap-2">
+            <Link to="/contact-us" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors flex items-center gap-2">
               Get a free consultation <ArrowRight size={16} />
             </Link>
           </div>
@@ -251,36 +156,6 @@ export default function Navbar() {
 
               <button
                 type="button"
-                aria-expanded={activeDropdown === 'products'}
-                aria-controls="mobile-products"
-                onClick={() => setActiveDropdown(activeDropdown === 'products' ? null : 'products')}
-                className="flex w-full items-center justify-between border-b border-line py-3 text-left font-medium text-ink"
-              >
-                Products <ChevronDown size={16} className={`transition-transform ${activeDropdown === 'products' ? 'rotate-180' : ''}`} />
-              </button>
-              {activeDropdown === 'products' && (
-                <div id="mobile-products" className="space-y-4 py-3">
-                  {productTabs.map((tab) => (
-                    <div key={tab.id}>
-                      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-text">{tab.name}</p>
-                      {tab.items.map((item) => (
-                        <Link
-                          key={item.title}
-                          to={item.link}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center gap-3 rounded-lg px-2 py-2 text-sm text-ink hover:bg-mist"
-                        >
-                          <item.icon size={16} className="shrink-0 text-brand" />
-                          {item.title}
-                        </Link>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <button
-                type="button"
                 aria-expanded={activeDropdown === 'company'}
                 aria-controls="mobile-company"
                 onClick={() => setActiveDropdown(activeDropdown === 'company' ? null : 'company')}
@@ -304,11 +179,11 @@ export default function Navbar() {
                 </div>
               )}
 
-              <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block border-b border-line py-3 font-medium text-ink">
+              <Link to="/contact-us" onClick={() => setIsMobileMenuOpen(false)} className="block border-b border-line py-3 font-medium text-ink">
                 Contact
               </Link>
               <Link
-                to="/contact"
+                to="/contact-us"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="mt-4 flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-hover"
               >

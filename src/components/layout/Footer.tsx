@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#f8fafc] border-t border-line pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           
           {/* Brand Col */}
           <div className="lg:col-span-2">
@@ -60,21 +60,12 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Links Col 4 */}
-          <div>
-            <h4 className="font-bold text-ink mb-4 text-sm">Our products</h4>
-            <ul className="space-y-2 text-sm text-slate-text">
-              {['Textify', 'Cloud Call', 'Robo Call Pakistan', 'Branded SMS Pakistan', 'Smart AI Lead System', 'ISP Boost', 'Survey Splash', 'Order Delivery Management', 'Easy ISP Billing'].map((link, i) => (
-                <li key={i}><Link to={link === 'Branded SMS Pakistan' ? '/products/branded-sms-pakistan' : '#'} className="hover:text-brand">{link}</Link></li>
-              ))}
-            </ul>
-          </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-line pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-text">
           <p>© 2026 Wixerp. All rights reserved.</p>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 md:justify-end">
             <Link to="#" className="hover:text-brand">Privacy notice</Link>
             <Link to="#" className="hover:text-brand">Cookies</Link>
             <Link to="#" className="hover:text-brand">Accessibility</Link>

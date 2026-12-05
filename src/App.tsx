@@ -7,10 +7,9 @@ import WebAppDevelopment from './pages/WebAppDevelopment';
 import MobileAppDevelopment from './pages/MobileAppDevelopment';
 import EcommerceDevelopment from './pages/EcommerceDevelopment';
 import ERPSolutions from './pages/ERPSolutions'; 
-import Products from './pages/Products';
-import Textify from './pages/Textify';
-import CloudCall from './pages/CloudCall';
-import BrandedSMS from './pages/BrandedSMS';
+import AboutUs from './pages/AboutUs';
+import CompanyProfile from './pages/CompanyProfile'; 
+import ContactUs from './pages/ContactUs';
 
 function App() {
   return (
@@ -25,10 +24,9 @@ function App() {
         <Route path="/ecommerce-development" element={<EcommerceDevelopment />} />
         
         <Route path="/erp-solutions" element={<ERPSolutions />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/textify" element={<Textify />} />
-        <Route path="/products/cloud-call" element={<CloudCall />} />
-        <Route path="/products/branded-sms-pakistan" element={<BrandedSMS />} />
+        <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/company-profile" element={<CompanyProfile />} />
+        <Route path="/contact-us" element={<ContactUs />} />
       </Route>
     </Routes>
   );

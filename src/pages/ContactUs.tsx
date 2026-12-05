@@ -1,0 +1,171 @@
+import { Helmet } from 'react-helmet-async';
+import { Mail, Phone } from 'lucide-react';
+
+export default function ContactUs() {
+  return (
+    <>
+      <Helmet>
+        <title>Contact Us | Wixerp</title>
+      </Helmet>
+
+      <section className="relative bg-[#f8fafc] py-16 md:py-24 border-b border-line overflow-hidden">
+        {/* Background Grid */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.3]" style={{ backgroundImage: `linear-gradient(to right, #e4eaf1 1px, transparent 1px), linear-gradient(to bottom, #e4eaf1 1px, transparent 1px)`, backgroundSize: '40px 40px' }} />
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          {/* LEFT COLUMN: INFO */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-[2px] bg-brand"></div>
+              <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Contact</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-5">
+              Let's talk about <br/> your project
+            </h1>
+            <p className="text-[15px] text-slate-text leading-relaxed mb-8 max-w-md">
+              Tell us what you want to build. We will get back to you with questions, a timeline and a free quote.
+            </p>
+
+            {/* Contact Boxes */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+              <div className="bg-white border border-line rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#eaf6fc] flex items-center justify-center text-brand shrink-0"><Mail size={16} /></div>
+                <div>
+                  <p className="text-[11px] text-slate-text">Email us</p>
+                  <p className="text-[13px] font-bold text-ink">info@wixerp.com</p>
+                </div>
+              </div>
+              <div className="bg-white border border-line rounded-2xl p-4 flex items-center gap-3 shadow-sm">
+                <div className="w-10 h-10 rounded-full bg-[#eaf6fc] flex items-center justify-center text-green-500 shrink-0"><Phone size={16} /></div>
+                <div>
+                  <p className="text-[11px] text-slate-text">Chat on WhatsApp</p>
+                  <p className="text-[13px] font-bold text-ink">+92 21 3838 1016</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Map & Offices */}
+            <div className="bg-white border border-line rounded-3xl p-6 shadow-sm">
+              <p className="text-[11px] font-bold tracking-widest text-slate-text uppercase mb-4">Our Offices</p>
+              {/* Map Placeholder */}
+              <div className="w-full h-40 bg-[#e5e5e5] rounded-xl mb-6 flex items-center justify-center text-[12px] text-slate-text relative overflow-hidden">
+                 {/* Simple Dotted Map CSS */}
+                 <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '10px 10px' }}></div>
+                 <span className="relative z-10">World Map Graphic</span>
+              </div>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { country: "United States", address: "1212 S Gordon St, Ste C, Alvin, TX 77511", phone: "+1 (346) 771-4288" },
+                  { country: "Pakistan (HQ)", address: "1st Floor, 61 T, Block 6, PECHS, Karachi", phone: "+92 21 3838 1016" },
+                  { country: "Dubai, United Arab Emirates", address: "Our office in the Gulf", phone: "" },
+                  { country: "Lahore, Pakistan", address: "160 Pine Avenue, Lahore", phone: "+92 42 3805 8089" },
+                ].map((loc, i) => (
+                  <div key={i} className="bg-[#f8fafc] rounded-xl p-3 border border-line">
+                    <p className="text-[12px] font-bold text-ink mb-1">{loc.country}</p>
+                    <p className="text-[11px] text-slate-text leading-tight mb-1">{loc.address}</p>
+                    {loc.phone && <p className="text-[11px] text-brand font-semibold mt-1 flex items-center gap-1"><Phone size={10} /> {loc.phone}</p>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: FORM */}
+          <div className="lg:col-span-7">
+            <div className="bg-white rounded-3xl border border-line p-6 md:p-10 shadow-lg">
+              <h2 className="text-xl font-bold text-ink mb-1">Get a free consultation</h2>
+              <p className="text-[13px] text-slate-text mb-6">Takes about two minutes.</p>
+
+              <form className="space-y-6">
+                {/* Row 1 */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[12px] font-semibold text-ink block mb-1">Full name</label>
+                    <input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] font-semibold text-ink block mb-1">Work email</label>
+                    <input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white" />
+                  </div>
+                </div>
+
+                {/* Row 2 */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label>
+                    <input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white" />
+                  </div>
+                  <div>
+                    <label className="text-[12px] font-semibold text-ink block mb-1">Country</label>
+                    <select className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+                      <option>Select your country</option>
+                      <option>United States</option>
+                      <option>Pakistan</option>
+                      <option>United Arab Emirates</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Company Website */}
+                <div>
+                  <label className="text-[12px] font-semibold text-ink block mb-1">Company website (optional)</label>
+                  <input type="url" placeholder="https://" className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white" />
+                </div>
+
+                {/* What do you need */}
+                <div>
+                  <label className="text-[12px] font-semibold text-ink block mb-2">What do you need? (pick any)</label>
+                  
+                  <p className="text-[10px] font-bold text-slate-text uppercase tracking-wider mb-2">A service</p>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {['Shopify Development', 'Custom Website Design', 'Ecommerce Development', 'Web App Development', 'Mobile App Development', 'UI/UX & Branding', 'ERP Solutions', 'Cloud Services', 'Website Optimization', 'Digital Marketing', 'Voice Services', 'Staff Augmentation'].map((service, i) => (
+                      <button type="button" key={i} className="bg-white border border-line hover:border-brand hover:text-brand rounded-full px-3 py-1.5 text-[11px] font-medium text-slate-text transition-colors">
+                        {service}
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="text-[10px] font-bold text-slate-text uppercase tracking-wider mb-2">One of our products</p>
+                  <div className="flex flex-wrap gap-2">
+                    {['Textify', 'Cloud Call', 'Robo Call Pakistan', 'Branded SMS Pakistan', 'Smart AI Lead System', 'ISP Boost', 'Survey Splash', 'Order Delivery Management', 'Easy ISP Billing', 'Our Shopify apps', 'Our WordPress plugins'].map((product, i) => (
+                      <button type="button" key={i} className="bg-white border border-line hover:border-brand hover:text-brand rounded-full px-3 py-1.5 text-[11px] font-medium text-slate-text transition-colors">
+                        {product}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Budget */}
+                <div>
+                  <label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label>
+                  <select className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+                    <option>Select a budget range</option>
+                    <option>Under $5,000</option>
+                    <option>$5,000 - $10,000</option>
+                    <option>$10,000 - $25,000</option>
+                    <option>$25,000+</option>
+                  </select>
+                </div>
+
+                {/* Message */}
+                <div>
+                  <label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label>
+                  <textarea rows={4} placeholder="A few lines about your project, or which product you want a demo of." className="w-full border border-line rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-brand bg-white resize-none"></textarea>
+                </div>
+
+                {/* Footer */}
+                <div className="flex flex-col sm:flex-row items-center justify-between pt-2 gap-4">
+                  <p className="text-[11px] text-slate-text">Your details stay private.</p>
+                  <button type="button" className="bg-brand text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-brand-hover transition-colors w-full sm:w-auto">Send request</button>
+                </div>
+                <p className="text-[10px] text-slate-text text-center sm:text-left mt-2">By sending this form you agree we may use your details to reply. See our <a href="#" className="underline">privacy notice</a>.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

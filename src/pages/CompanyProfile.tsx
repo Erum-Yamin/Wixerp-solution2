@@ -1,0 +1,744 @@
+import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import mapImage from '../assets/Map.jpg';
+import eventTeamImage from '../assets/EventTeam.png';
+import peopleTeamImage from '../assets/PeopleTeam.png';
+import team3Image from '../assets/Team3.jpg';
+import team4Image from '../assets/Team4.png';
+import team5Image from '../assets/Team5.png';
+import team6Image from '../assets/Team6.png';
+import { 
+  ArrowRight, Globe, Quote, Eye, Target, MessageSquare, 
+  FileText, CheckCircle, Star, MapPin, Download, Code, 
+  PenTool, TrendingUp, ShoppingCart, Users, Cloud, Headphones, 
+  ChevronRight, Search, PlayCircle, Shield, Bell, Box, Truck, Tag, Mail, Phone,
+  LayoutDashboard, PhoneCall, Settings
+} from 'lucide-react';
+
+export default function CompanyProfile() {
+  return (
+    <>
+      <Helmet>
+        <title>Company Profile | Wixerp</title>
+      </Helmet>
+
+      {/* 1. HERO SECTION */}
+      <section className="relative bg-[#159bd0] py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-20" style={{ backgroundImage: `radial-gradient(circle, #ffffff 1px, transparent 1px)`, backgroundSize: '20px 20px' }} />
+        
+        <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="flex items-center gap-2 mb-8">
+              <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-[#159bd0] font-bold text-lg">h3</div>
+              <div className="flex flex-col leading-none">
+                <span className="text-white font-bold text-xl tracking-wide">Technologies</span>
+                <span className="text-[9px] text-white/80 tracking-widest uppercase">Trusted. Reliable. Result.</span>
+              </div>
+            </div>
+
+            <h1 className="text-5xl md:text-6xl font-bold text-white leading-[1.1] mb-6">
+              We build, <br/> launch and <br/> grow digital <br/> businesses
+            </h1>
+            <p className="text-[16px] text-white/90 leading-relaxed mb-10 max-w-lg">
+              Websites, Shopify stores, apps, AI automation and marketing for brands worldwide, plus our own software used every day by thousands of businesses.
+            </p>
+            
+            <div className="flex flex-wrap gap-4">
+              <div className="bg-white rounded-lg px-4 py-2 flex items-center gap-3">
+                <div className="w-8 h-8 bg-black rounded flex items-center justify-center text-white font-bold text-xs">S</div>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider">Shopify</span>
+                  <span className="text-[9px] text-gray-500 uppercase">Select Partner</span>
+                </div>
+              </div>
+              <div className="bg-white rounded-lg px-4 py-2 flex items-center gap-3">
+                <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs">M</div>
+                <div className="flex flex-col leading-tight">
+                  <span className="text-[10px] font-bold text-black uppercase tracking-wider">Meta</span>
+                  <span className="text-[9px] text-gray-500 uppercase">Business Partner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden lg:flex justify-center items-center relative h-[400px]">
+            <div className="absolute z-20 w-24 h-24 bg-white rounded-2xl shadow-xl flex flex-col items-center justify-center">
+              <span className="text-[#159bd0] font-bold text-2xl">h3</span>
+              <span className="text-[6px] text-gray-500 uppercase tracking-widest">Technologies</span>
+            </div>
+
+            <div className="absolute left-0 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+              <p className="text-[9px] text-white uppercase tracking-widest text-center mb-2">What we do</p>
+              {[
+                { name: 'Development', icon: Code },
+                { name: 'Design', icon: PenTool },
+                { name: 'Marketing', icon: TrendingUp },
+                { name: 'Shopify', icon: ShoppingCart },
+                { name: 'Cloud and AI', icon: Cloud },
+                { name: 'Teams', icon: Users },
+              ].map((item, i) => (
+                <div key={i} className="bg-white rounded-full px-4 py-2 flex items-center gap-2 shadow-sm">
+                  <item.icon size={14} className="text-[#159bd0]" />
+                  <span className="text-[11px] text-slate-900 font-medium">{item.name}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col gap-3">
+              <p className="text-[9px] text-white uppercase tracking-widest text-center mb-2">What we run</p>
+              {[
+                { name: 'Textify', icon: MessageSquare, bg: 'bg-orange-500' },
+                { name: 'Cloud Call', icon: Globe, bg: 'bg-blue-500' },
+                { name: 'Whatomation', icon: MessageSquare, bg: 'bg-green-500' },
+                { name: 'Robo Calls', icon: Headphones, bg: 'bg-purple-500' },
+                { name: 'AI Lead System', icon: Target, bg: 'bg-indigo-500' },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className={`w-9 h-9 rounded-xl ${item.bg} flex items-center justify-center text-white shadow-md`}><item.icon size={16} /></div>
+                  <span className="text-[10px] text-white font-semibold">{item.name}</span>
+                </div>
+              ))}
+            </div>
+            
+            <svg className="absolute inset-0 w-full h-full text-white/20" style={{ strokeWidth: 1 }}>
+               <line x1="30%" y1="30%" x2="45%" y2="50%" stroke="currentColor" strokeDasharray="3 3" />
+               <line x1="30%" y1="50%" x2="45%" y2="50%" stroke="currentColor" strokeDasharray="3 3" />
+               <line x1="30%" y1="70%" x2="45%" y2="50%" stroke="currentColor" strokeDasharray="3 3" />
+               <line x1="55%" y1="50%" x2="70%" y2="30%" stroke="currentColor" strokeDasharray="3 3" />
+               <line x1="55%" y1="50%" x2="70%" y2="50%" stroke="currentColor" strokeDasharray="3 3" />
+               <line x1="55%" y1="50%" x2="70%" y2="70%" stroke="currentColor" strokeDasharray="3 3" />
+            </svg>
+          </div>
+        </div>
+        <div className="absolute bottom-6 right-6 bg-white text-[#159bd0] rounded-full px-4 py-2 flex items-center gap-2 cursor-pointer hover:bg-blue-50 transition-all shadow-sm">
+          <Download size={14} /> <span className="text-[12px] font-medium">Download PDF</span>
+        </div>
+      </section>
+
+      {/* 2. ABOUT / VISION / MISSION */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">About H3</span></div>
+            <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-6">One team for <br/>your <span className="text-brand">whole digital business</span></h2>
+            <p className="text-[16px] text-slate-text leading-relaxed">Since 2010 we have built software that actually helps the business using it, and we stay with our clients long after launch.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#f0f9ff] border border-line rounded-2xl p-6">
+              <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center mb-4"><Eye size={20} className="text-brand" /></div>
+              <p className="text-[11px] font-bold text-brand uppercase tracking-wider mb-2">Our Vision</p>
+              <h3 className="text-[16px] font-bold text-ink mb-2">Technology every business can rely on</h3>
+              <p className="text-[13px] text-slate-text leading-relaxed">Great software for any business, anywhere, without a large tech team of its own.</p>
+            </div>
+            <div className="bg-[#f0f9ff] border border-line rounded-2xl p-6">
+              <div className="w-10 h-10 rounded-xl bg-white shadow-sm flex items-center justify-center mb-4"><Target size={20} className="text-brand" /></div>
+              <p className="text-[11px] font-bold text-brand uppercase tracking-wider mb-2">Our Mission</p>
+              <h3 className="text-[16px] font-bold text-ink mb-2">Build it well, run it well, stay after launch</h3>
+              <p className="text-[13px] text-slate-text leading-relaxed">Solve real problems, explain things plainly and keep supporting clients after go-live.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. MAP */}
+      <section className="py-16 bg-[#f8fafc] border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="relative w-full h-[400px] bg-[#e5e5e5] rounded-3xl overflow-hidden flex items-center justify-center border border-line">
+            <img src={mapImage} alt="World map showing our global reach" className="h-full w-full object-cover" />
+          </div>
+          <div className="flex flex-wrap gap-6 mt-6 justify-center">
+            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-blue-500"></div><span className="text-[12px] font-medium text-slate-text">Our offices: Houston, Dubai, Karachi (head office), Lahore</span></div>
+            <div className="flex items-center gap-2"><div className="w-2 h-2 rounded-full bg-cyan-500"></div><span className="text-[12px] font-medium text-slate-text">Where our clients are: US, Canada, UK, Europe, Gulf, Australia, Pakistan</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHAT WE DO (Services) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we do</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1]">Development, design, <br/>marketing <span className="text-brand">and teams</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Pick one service, or let one team run the whole thing for you.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+             <div className="bg-[#1c9ad4] text-white rounded-2xl p-6 flex flex-col justify-between h-full shadow-lg">
+               <div>
+                 <div className="flex justify-between items-center mb-4">
+                   <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><Code size={20} /></div>
+                   <span className="bg-white/20 text-white text-[10px] font-bold px-2 py-1 rounded-full">6 services</span>
+                 </div>
+                 <h3 className="text-xl font-bold mb-2">Development</h3>
+                 <p className="text-[13px] text-white/80 mb-6">Websites, stores, apps and systems, built to last and supported after launch.</p>
+                 <ul className="space-y-3 text-[13px]">
+                   {['Shopify development', 'Websites', 'Web apps', 'Mobile apps', 'Ecommerce', 'ERP solutions'].map((item, i) => (
+                     <li key={i} className="flex items-center gap-2"><ChevronRight size={14} className="text-white/60" /> {item}</li>
+                   ))}
+                 </ul>
+               </div>
+               <div className="mt-8 border-t border-white/20 pt-4">
+                 <p className="text-[10px] font-bold uppercase tracking-widest text-white/60 mb-2">Tools we work with</p>
+                 <div className="flex flex-wrap gap-2">
+                   {['Shopify', 'React', 'Laravel', 'Flutter', 'WordPress'].map(t => <span key={t} className="bg-white/10 px-2 py-1 rounded text-[10px]">{t}</span>)}
+                 </div>
+               </div>
+             </div>
+
+             <div className="bg-white border border-line rounded-2xl p-6 flex flex-col h-full shadow-sm">
+               <div className="flex justify-between items-center mb-4">
+                 <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center"><PenTool size={20} className="text-brand" /></div>
+                 <span className="bg-[#f0f9ff] text-brand text-[10px] font-bold px-2 py-1 rounded-full">6 services</span>
+               </div>
+               <h3 className="text-xl font-bold text-ink mb-2">Design</h3>
+               <p className="text-[13px] text-slate-text mb-6">Brands and screens people remember and find easy to use.</p>
+               <ul className="space-y-3 text-[13px] text-slate-text">
+                 {['UI/UX design', 'Brand identity', 'Website and store design', 'Store revamps', 'Shopify themes', 'Content and visuals'].map((item, i) => (
+                   <li key={i} className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-brand/40" /> {item}</li>
+                 ))}
+               </ul>
+             </div>
+
+             <div className="bg-white border border-line rounded-2xl p-6 flex flex-col h-full shadow-sm">
+               <div className="flex justify-between items-center mb-4">
+                 <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center"><TrendingUp size={20} className="text-brand" /></div>
+                 <span className="bg-[#f0f9ff] text-brand text-[10px] font-bold px-2 py-1 rounded-full">6 services</span>
+               </div>
+               <h3 className="text-xl font-bold text-ink mb-2">Marketing</h3>
+               <p className="text-[13px] text-slate-text mb-6">More of the right visitors, and more of them turning into customers.</p>
+               <ul className="space-y-3 text-[13px] text-slate-text">
+                 {['SEO', 'Google Ads', 'Meta Ads', 'Social media', 'Website optimization', 'WhatsApp and SMS campaigns'].map((item, i) => (
+                   <li key={i} className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-brand/40" /> {item}</li>
+                 ))}
+               </ul>
+             </div>
+
+             <div className="bg-white border border-line rounded-2xl p-6 md:col-span-2 shadow-sm">
+               <div className="flex justify-between items-center mb-4">
+                 <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center"><Cloud size={20} className="text-brand" /></div>
+                 <span className="bg-[#f0f9ff] text-brand text-[10px] font-bold px-2 py-1 rounded-full">6 services</span>
+               </div>
+               <h3 className="text-xl font-bold text-ink mb-2">Cloud, voice and AI</h3>
+               <p className="text-[13px] text-slate-text mb-4">The systems behind the scenes that keep a business talking and running.</p>
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px] text-slate-text">
+                 {['Cloud services', 'Voice services', 'WhatsApp Business API', 'AI automation', 'Systems integration', 'Support and maintenance'].map((item, i) => (
+                   <div key={i} className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-brand/40" /> {item}</div>
+                 ))}
+               </div>
+             </div>
+             
+             <div className="bg-white border border-line rounded-2xl p-6 md:col-span-3 shadow-sm">
+               <div className="flex justify-between items-center mb-4">
+                 <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center"><Users size={20} className="text-brand" /></div>
+                 <span className="bg-[#f0f9ff] text-brand text-[10px] font-bold px-2 py-1 rounded-full">8 services</span>
+               </div>
+               <h3 className="text-xl font-bold text-ink mb-2">Staff augmentation</h3>
+               <p className="text-[13px] text-slate-text mb-6">Experts who join your team full time. We handle hiring, payroll and equipment.</p>
+               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-[13px] text-slate-text mb-8">
+                 {['Developers', 'Shopify and ecommerce', 'Designers', 'Marketers', 'Sales', 'Customer and tech support', 'Cloud and DevOps', 'ERP specialists'].map((item, i) => (
+                   <div key={i} className="flex items-center gap-2"><CheckCircle size={14} className="text-brand" /> {item}</div>
+                 ))}
+               </div>
+               <div className="flex flex-wrap gap-3">
+                 {['You interview everyone first', 'We handle hiring, payroll and equipment', 'Free replacement if it is not a fit'].map((item, i) => (
+                   <span key={i} className="bg-[#f0f9ff] text-brand text-[11px] font-medium px-3 py-1.5 rounded-full border border-brand/20 flex items-center gap-1.5"><CheckCircle size={12}/> {item}</span>
+                 ))}
+               </div>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. SHOPIFY SECTION (Blue) */}
+      <section className="py-20 bg-[#1c9ad4] text-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+             <div className="bg-white rounded-xl p-3 w-fit mb-8 flex items-center gap-3">
+                <div className="w-8 h-8 bg-black rounded flex items-center justify-center text-white font-bold text-xs">S</div>
+                <div className="flex flex-col leading-tight"><span className="text-[10px] font-bold text-black uppercase">Shopify</span><span className="text-[9px] text-gray-500 uppercase">Select Partner</span></div>
+             </div>
+             <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-6">A Shopify Select <br/>Partner, and an <br/>app maker too</h2>
+             <p className="text-[16px] text-blue-100 leading-relaxed mb-10 max-w-lg">From a first store to Shopify Plus, for brands in the US, UK, Europe and beyond. We publish our own apps on the Shopify App Store, so we know the platform from the inside.</p>
+             
+             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+               {[
+                 { val: "25+", label: "Shopify apps published" },
+                 { val: "4.9★", label: "Average app rating" },
+                 { val: "486+", label: "Merchant reviews" },
+                 { val: "4", label: "Built for Shopify apps" },
+               ].map((stat, i) => (
+                 <div key={i} className="bg-white/10 border border-white/20 rounded-xl p-3">
+                   <p className="text-xl font-bold text-white mb-1">{stat.val}</p>
+                   <p className="text-[10px] text-blue-100 leading-tight">{stat.label}</p>
+                 </div>
+               ))}
+             </div>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { title: "Store development", desc: "New Shopify stores built to sell" },
+              { title: "Store revamp", desc: "A fresh design that sells more" },
+              { title: "Store migration", desc: "Move from WooCommerce, Magento or any platform" },
+              { title: "Theme development", desc: "Custom Online Store 2.0 themes" },
+              { title: "Custom apps", desc: "Private apps built for one store" },
+              { title: "Public apps", desc: "Apps for the Shopify App Store" },
+              { title: "Shopify Plus", desc: "Checkout, Functions, Flow, B2B and Markets" },
+              { title: "Store maintenance", desc: "Monthly fixes, updates and improvements" },
+            ].map((item, i) => (
+              <div key={i} className="bg-white rounded-xl p-4 shadow-sm flex items-start gap-3">
+                <div className="w-8 h-8 rounded-full bg-brand-light text-brand flex items-center justify-center shrink-0"><ShoppingCart size={14} /></div>
+                <div><h4 className="text-[13px] font-bold text-ink mb-1">{item.title}</h4><p className="text-[11px] text-slate-text leading-snug">{item.desc}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. OUR PRODUCTS (Updated with Mockups) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our Products</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">Software we build <br/><span className="text-brand">and run ourselves</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Messaging, calling, lead management, ISP billing and delivery tools, used by businesses every day.</p>
+          </div>
+
+          {/* PRODUCT 1: TEXTIFY (Detailed Mockup) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+            {/* Left: Textify Dashboard Mockup */}
+            <div className="lg:col-span-7 bg-[#f8fafc] border border-line rounded-2xl p-4 shadow-lg overflow-hidden">
+               <div className="bg-white rounded-xl border border-line overflow-hidden">
+                  <div className="bg-[#f8fafc] border-b border-line px-3 py-2 flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
+                    <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+                    <div className="ml-4 text-[10px] text-slate-text">app.textify.com/inbox</div>
+                  </div>
+                  <div className="flex h-[350px]">
+                    <div className="w-1/4 bg-[#f8fafc] border-r border-line p-2 space-y-2 hidden sm:block">
+                       <div className="flex items-center gap-2 px-2 py-1 bg-white rounded border border-line"><div className="w-4 h-4 bg-orange-500 rounded-sm"></div><span className="text-[10px] font-bold">Textify</span></div>
+                       {['Dashboard', 'Inbox', 'Tickets', 'Email', 'Calls', 'Templates', 'Leads', 'Campaigns', 'Flows', 'Contacts', 'Settings'].map((item, i) => (
+                         <div key={i} className={`text-[10px] px-2 py-1.5 rounded flex items-center gap-2 ${item === 'Inbox' ? 'bg-brand-light text-brand font-semibold' : 'text-slate-text'}`}>
+                           <div className="w-2 h-2 rounded-full bg-current opacity-50"></div> {item}
+                         </div>
+                       ))}
+                    </div>
+                    <div className="flex-1 flex">
+                       <div className="w-1/3 border-r border-line p-2 space-y-2 overflow-y-auto hidden md:block">
+                          <div className="text-[9px] font-bold text-slate-text uppercase mb-2">All Chats</div>
+                          {[
+                            { name: 'Zainab Malik', msg: 'Looking for the wedding coll...', time: '2h', active: false },
+                            { name: 'Sara Ahmed', msg: 'Yes, please send me the inv...', time: '1m', active: true },
+                            { name: 'Bilal Khan', msg: 'Thank! That worked perfe...', time: '14m', active: false },
+                            { name: 'Aisha Malik', msg: 'Hi, do you ship to Lahore?', time: '3h', active: false },
+                          ].map((chat, i) => (
+                            <div key={i} className={`p-2 rounded-lg border ${chat.active ? 'bg-brand-light border-brand/20' : 'bg-white border-transparent'}`}>
+                               <div className="flex justify-between items-center mb-1"><span className="text-[10px] font-bold text-ink">{chat.name}</span><span className="text-[8px] text-slate-text">{chat.time}</span></div>
+                               <p className="text-[9px] text-slate-text truncate">{chat.msg}</p>
+                            </div>
+                          ))}
+                       </div>
+                       <div className="flex-1 flex flex-col bg-white">
+                          <div className="border-b border-line p-2 flex items-center justify-between">
+                             <div className="flex items-center gap-2"><div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-[8px] font-bold">SA</div><span className="text-[10px] font-bold text-ink">Sara Ahmed</span></div>
+                             <span className="text-[8px] bg-green-50 text-green-600 px-1.5 py-0.5 rounded-full">Online</span>
+                          </div>
+                          <div className="flex-1 p-3 space-y-3 overflow-y-auto bg-[#f8fafc]">
+                             <div className="flex justify-start"><div className="bg-white border border-line p-2 rounded-lg rounded-tl-none text-[9px] text-ink max-w-[80%]">Hi, I want to ask about the wedding collection.</div></div>
+                             <div className="flex justify-end"><div className="bg-brand text-white p-2 rounded-lg rounded-tr-none text-[9px] max-w-[80%]">Sure! Sending you the catalog now.</div></div>
+                             <div className="flex justify-start"><div className="bg-white border border-line p-2 rounded-lg rounded-tl-none text-[9px] text-ink max-w-[80%]">Great, thanks!</div></div>
+                          </div>
+                          <div className="border-t border-line p-2 flex gap-1"><div className="flex-1 border border-line rounded h-6 bg-[#f8fafc]"></div><div className="w-6 h-6 bg-brand rounded flex items-center justify-center text-white text-[8px]">Send</div></div>
+                       </div>
+                    </div>
+                  </div>
+               </div>
+            </div>
+            
+            {/* Right: Textify Details */}
+            <div className="lg:col-span-5">
+               <div className="flex items-center gap-2 mb-4">
+                 <div className="w-8 h-8 rounded bg-orange-100 flex items-center justify-center text-orange-500"><MessageSquare size={16} /></div>
+                 <span className="text-[10px] font-bold text-orange-500 uppercase tracking-wider">WhatsApp Business API</span>
+               </div>
+               <h3 className="text-4xl font-bold text-ink mb-3">Textify</h3>
+               <p className="text-[16px] text-slate-text mb-6">One inbox for every customer conversation.</p>
+               <ul className="space-y-3 text-[14px] text-slate-text">
+                 {['WhatsApp, Instagram, chat and email', 'AI agents that answer 24/7', 'Campaigns, flows and templates', 'Shopify orders in sync'].map((item, i) => (
+                   <li key={i} className="flex items-center gap-2"><CheckCircle size={16} className="text-brand" /> {item}</li>
+                 ))}
+               </ul>
+            </div>
+          </div>
+
+          {/* PRODUCT 2: CLOUD CALL (Detailed Mockup) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            {/* Left: Cloud Call Details */}
+            <div className="lg:col-span-5 order-2 lg:order-1">
+               <div className="flex items-center gap-2 mb-4">
+                 <div className="w-8 h-8 rounded bg-blue-100 flex items-center justify-center text-blue-500"><Globe size={16} /></div>
+                 <span className="text-[10px] font-bold text-blue-500 uppercase tracking-wider">Cloud Phone System</span>
+               </div>
+               <h3 className="text-4xl font-bold text-ink mb-3">Cloud Call</h3>
+               <p className="text-[16px] text-slate-text mb-6">A complete call center in the browser, no hardware.</p>
+               <ul className="space-y-3 text-[14px] text-slate-text">
+                 {['Business numbers, IVR and queues', 'Recording and live monitoring', 'Campaigns and reports', 'Caller details on every call'].map((item, i) => (
+                   <li key={i} className="flex items-center gap-2"><CheckCircle size={16} className="text-brand" /> {item}</li>
+                 ))}
+               </ul>
+            </div>
+
+            {/* Right: Cloud Call Mockup */}
+            <div className="lg:col-span-7 bg-[#f8fafc] border border-line rounded-2xl p-4 shadow-lg overflow-hidden order-1 lg:order-2">
+               <div className="bg-white rounded-xl border border-line overflow-hidden flex h-[300px]">
+                  <div className="w-[60px] bg-[#0f172a] flex flex-col items-center py-4 gap-4">
+                     <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white"><Phone size={14}/></div>
+                     {[LayoutDashboard, PhoneCall, Users, Settings].map((Icon, i) => (
+                        <div key={i} className={`p-2 rounded ${i===0 ? 'bg-blue-500/20 text-blue-400' : 'text-slate-400'}`}><Icon size={16} /></div>
+                     ))}
+                  </div>
+                  <div className="flex-1 bg-[#f8fafc] p-4">
+                     <div className="flex justify-between items-center mb-4">
+                        <div><h4 className="text-[12px] font-bold text-ink">Good Evening, Kamran Yousuf!</h4><p className="text-[9px] text-slate-text">Here's what's happening across your calls.</p></div>
+                        <span className="bg-green-100 text-green-700 text-[8px] px-2 py-0.5 rounded-full font-bold">Available</span>
+                     </div>
+                     <div className="grid grid-cols-4 gap-2 mb-4">
+                        {[{ label: 'Outgoing', val: '722', color: 'bg-blue-50 text-blue-600' }, { label: 'Incoming', val: '655', color: 'bg-indigo-50 text-indigo-600' }, { label: 'Total', val: '1,513', color: 'bg-slate-50 text-slate-600' }, { label: 'Answered', val: '1,145', color: 'bg-green-50 text-green-600' }].map((stat, i) => (
+                          <div key={i} className={`${stat.color} rounded-lg p-2 border border-line/50`}><p className="text-[8px] font-medium mb-1">{stat.label}</p><p className="text-[14px] font-bold">{stat.val}</p></div>
+                        ))}
+                     </div>
+                     <div className="bg-white border border-line rounded-xl p-3 h-[120px] flex items-end gap-1">
+                        {[30, 40, 35, 50, 45, 60, 55, 70, 65, 80, 75, 90, 85, 95].map((h, i) => (
+                          <div key={i} className="flex-1 bg-blue-400/20 rounded-t-sm" style={{ height: `${h}%` }}></div>
+                        ))}
+                     </div>
+                  </div>
+               </div>
+            </div>
+          </div>
+
+          {/* Other Products Grid */}
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+             {[
+               { name: "Robo Call Pakistan", desc: "Automated voice calls", icon: Headphones, bg: "bg-blue-100", color: "text-blue-600" },
+               { name: "Branded SMS Pakistan", desc: "Programmable SMS", icon: MessageSquare, bg: "bg-cyan-100", color: "text-cyan-600" },
+               { name: "Smart AI Lead System", desc: "AI lead management", icon: Target, bg: "bg-indigo-100", color: "text-indigo-600" },
+               { name: "ISP Boost", desc: "RADIUS and billing", icon: Cloud, bg: "bg-blue-100", color: "text-blue-600" },
+               { name: "Easy ISP Billing", desc: "Billing for ISPs", icon: FileText, bg: "bg-slate-100", color: "text-slate-600" },
+               { name: "Survey Splash", desc: "Customer feedback", icon: CheckCircle, bg: "bg-teal-100", color: "text-teal-600" },
+               { name: "Order Delivery Management", desc: "Ecommerce delivery", icon: ShoppingCart, bg: "bg-blue-100", color: "text-blue-600" },
+             ].map((item, i) => (
+               <div key={i} className="bg-white border border-line rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                 <div>
+                   <div className={`w-10 h-10 rounded-xl ${item.bg} ${item.color} flex items-center justify-center mb-4`}><item.icon size={20} /></div>
+                   <p className="text-[10px] font-bold text-slate-text uppercase tracking-wider mb-1">{item.desc}</p>
+                   <h4 className="text-[15px] font-bold text-ink mb-2">{item.name}</h4>
+                 </div>
+                 <Link to="#" className="text-[12px] font-semibold text-brand hover:underline mt-4 flex items-center gap-1">Read more <ArrowRight size={12} /></Link>
+               </div>
+             ))}
+             <div className="bg-[#f0f9ff] border border-brand/20 rounded-2xl p-5 flex flex-col justify-center items-start">
+                <div className="w-10 h-10 rounded-xl bg-white text-brand flex items-center justify-center mb-4"><Code size={20} /></div>
+                <h4 className="text-[15px] font-bold text-ink mb-1">WordPress plugins</h4>
+                <p className="text-[12px] text-slate-text">Branded SMS and Robo IVR for WooCommerce.</p>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. SHOPIFY APPS GRID */}
+      <section className="py-20 bg-[#f8fafc] border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Shopify Apps</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">25+ apps on the <br/><span className="text-brand">Shopify App Store</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Order confirmation, WhatsApp and SMS alerts, tracking, fraud checks and store tools for merchants around the world.</p>
+          </div>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            <div className="bg-[#1c9ad4] rounded-xl p-4 text-white"><p className="text-2xl font-bold mb-1">4.9★</p><p className="text-[11px] opacity-80">Average rating</p></div>
+            <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">486+</p><p className="text-[11px] text-slate-text">Merchant reviews</p></div>
+            <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">25+</p><p className="text-[11px] text-slate-text">Apps published</p></div>
+            <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">4</p><p className="text-[11px] text-slate-text">With the Built for Shopify badge</p></div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            {[
+              { name: "Whatomation", desc: "Automated WhatsApp order notifications", icon: MessageSquare },
+              { name: "Robo Calls Pakistan", desc: "Order confirmation calls in Pakistan", icon: Headphones },
+              { name: "Textify", desc: "Order updates on the official WhatsApp API", icon: MessageSquare },
+              { name: "Order Tracking Notifier", desc: "Branded tracking page and status alerts", icon: MapPin },
+              { name: "Branded SMS Pakistan", desc: "Branded SMS notifications", icon: MessageSquare },
+              { name: "KYC | Know Your Customer", desc: "Spot risky buyers, control checkout", icon: Shield },
+              { name: "Parcel Proof Video", desc: "Packing videos linked to each order", icon: PlayCircle },
+              { name: "Cloud Call", desc: "Customer and orders on every call", icon: Globe },
+              { name: "H3 Order Confirmation", desc: "Verify orders, cut fake COD", icon: CheckCircle },
+              { name: "Assistify AI Sales Agent", desc: "24/7 AI shopping assistant", icon: Target },
+              { name: "Complaint Guru", desc: "Customer complaint management", icon: FileText },
+              { name: "RoboCall Biz Pakistan", desc: "Order confirmation robocalls", icon: Headphones },
+              { name: "Inventory Syncify", desc: "Sync inventory across stores", icon: Box },
+              { name: "Back In Stock Alerts", desc: "Restock alerts that win back sales", icon: Bell },
+              { name: "H3 Estimated Delivery", desc: "Delivery dates on product pages", icon: Truck },
+              { name: "APEX Fulfilment", desc: "Automatic order tags", icon: Tag },
+              { name: "H3 Order Feedback", desc: "Feedback after every order", icon: MessageSquare },
+              { name: "Customer Revive Notify", desc: "Win back customers with offers", icon: Users },
+            ].map((app, i) => (
+              <div key={i} className="bg-white border border-line rounded-2xl p-4 flex flex-col justify-between hover:shadow-md transition-shadow">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-mist flex items-center justify-center mb-3 text-slate-text"><app.icon size={18} /></div>
+                  <h4 className="text-[12px] font-bold text-ink mb-1 leading-tight">{app.name}</h4>
+                  <p className="text-[10px] text-slate-text leading-snug">{app.desc}</p>
+                </div>
+                <div className="flex items-center gap-1 mt-3">
+                  <Star size={10} className="text-yellow-500 fill-yellow-500" />
+                  <span className="text-[10px] font-semibold text-ink">5.0</span>
+                  <span className="bg-green-50 text-green-700 text-[8px] px-1 rounded ml-1">Built for Shopify</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. WHAT OUR WORK DID (RESULTS) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Results</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">What our work <br/><span className="text-brand">did for clients</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Numbers confirmed by the clients themselves, from our case studies.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { stat: "94%", desc: "orders confirmed before dispatch", brand: "ZENVY", tag: "Beauty, Spain", detail: "WhatsApp order confirmation and support in Spanish, with an AI agent.", result: "-68% 'where is my order?' messages" },
+              { stat: "+38%", desc: "more delivered orders", brand: "RONIN", tag: "Mobile accessories", detail: "Every COD order confirmed automatically before it ships.", result: "-42% return-to-origin rate" },
+              { stat: "93%", desc: "orders confirmed before dispatch", brand: "K-Linen", tag: "Home textiles", detail: "Robo calls first, WhatsApp second, so nothing ships unconfirmed.", result: "-46% refused COD parcels" },
+              { stat: "+3%", desc: "delivery rate on COD orders", brand: "SNAPLET", tag: "Beauty, Spain", detail: "COD confirmation and delivery updates on WhatsApp.", result: "-20% refused and returned parcels" },
+            ].map((item, i) => (
+              <div key={i} className="border border-line rounded-2xl overflow-hidden flex flex-col bg-white shadow-sm">
+                <div className="bg-[#1c9ad4] p-6 text-white">
+                  <p className="text-4xl font-bold mb-1">{item.stat}</p>
+                  <p className="text-[11px] opacity-90">{item.desc}</p>
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h4 className="text-lg font-bold text-ink mb-1">{item.brand}</h4>
+                    <p className="text-[10px] font-bold text-slate-text uppercase tracking-wider mb-3">{item.tag}</p>
+                    <p className="text-[13px] text-slate-text leading-relaxed mb-6">{item.detail}</p>
+                  </div>
+                  <div className="border-t border-line pt-4">
+                    <p className="text-[15px] font-bold text-brand mb-1">{item.result.split(' ')[0]}</p>
+                    <p className="text-[11px] text-slate-text">{item.result.substring(item.result.indexOf(' ') + 1)}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CLIENTS (Brands that work with H3) */}
+      <section className="py-20 bg-[#f8fafc] border-t border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Clients</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">Brands that <br/><span className="text-brand">work with H3</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Retail, fashion, beauty, home and manufacturing brands, from fast-growing stores to international names.</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+            {[
+              "LAAM", "ALDO", "WALKEAZE", "SHAHZEB SAEED", "Shomi", "Zubaida's", "ZENVY",
+              "SNAPLET", "RONIN", "K-Linen", "EarthlySoul", "Sana Safinaz", "NASARAT MISBAH", "LEDVANCE",
+              "Liquido", "TOTAL", "ChaseUp", "habitt", "SHEFA", "CRAFTSMAN", "Infantino",
+              "MOHSIN FEED", "Amber", "Nexton", "PAK FAN", "RANOVATIVE", "YoungLand", "Anwar & Sons"
+            ].map((brand, i) => (
+              <div key={i} className="bg-white border border-line rounded-xl p-4 flex items-center justify-center h-20 shadow-sm hover:shadow-md transition-shadow">
+                <span className="text-[13px] font-bold text-ink text-center uppercase tracking-wider">{brand}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. EVENTS (Meet us at tech events worldwide) */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Events</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">Meet us at <span className="text-brand">tech <br/>events worldwide</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Every year our team travels to meet brands, founders and partners in person.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { title: "GITEX Europe 2025", location: "Berlin, Germany", image: eventTeamImage },
+              { title: "London Tech Week 2026", location: "London, United Kingdom", image: eventTeamImage },
+              { title: "LEAP 2026", location: "Riyadh, Saudi Arabia", image: team3Image },
+              { title: "Tech Week Singapore 2025", location: "Marina Bay Sands, Singapore", image: team4Image },
+              { title: "ITCN Asia 2023", location: "Karachi, Pakistan", image: team5Image },
+              { title: "Young Entrepreneur Fest 2026", location: "Expo Centre Lahore, Pakistan", image: team6Image },
+            ].map((event, i) => (
+              <div key={i} className="relative rounded-2xl overflow-hidden group cursor-pointer border border-line shadow-sm">
+                <img src={event.image} alt={event.title} className="aspect-[4/3] w-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                  <h3 className="text-xl font-bold text-white mb-1">{event.title}</h3>
+                  <p className="text-[13px] text-gray-300 flex items-center gap-1"><MapPin size={12} /> {event.location}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. HOW WE WORK (Process) */}
+      <section className="py-20 bg-[#f8fafc] border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">How we work</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">From first call to <br/><span className="text-brand">launch, and after</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Clear steps, a fixed quote and regular demos, so you always know where your project stands.</p>
+          </div>
+
+          <div className="relative grid grid-cols-1 md:grid-cols-4 gap-8">
+             <div className="hidden md:block absolute top-8 left-[10%] right-[10%] h-[2px] bg-line z-0"></div>
+             {[
+               { num: "1", title: "Discover", desc: "A call, a written scope and a fixed quote.", icon: Search },
+               { num: "2", title: "Design", desc: "Designs you approve before any code", icon: PenTool },
+               { num: "3", title: "Build", desc: "Short sprints with regular demos", icon: Code },
+               { num: "4", title: "Launch and grow", desc: "Launch, training and monthly support", icon: TrendingUp },
+             ].map((step, i) => (
+               <div key={i} className="relative z-10 flex flex-col items-center text-center bg-white md:bg-transparent p-4 rounded-xl md:p-0">
+                 <div className="w-16 h-16 rounded-full bg-[#1c9ad4] border-4 border-white shadow-lg flex items-center justify-center mb-4 relative">
+                   <step.icon size={24} className="text-white" />
+                   <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-black text-white flex items-center justify-center text-[11px] font-bold border-2 border-white">{step.num}</div>
+                 </div>
+                 <h4 className="text-[16px] font-bold text-ink mb-2">{step.title}</h4>
+                 <p className="text-[12px] text-slate-text max-w-[180px] mx-auto">{step.desc}</p>
+               </div>
+             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. OUR TEAM */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our Team</span></div>
+            <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-6">People who <br/><span className="text-brand">keep their word</span></h2>
+            <p className="text-[16px] text-slate-text leading-relaxed mb-8 max-w-lg">Developers, designers, marketers, support and sales in Karachi and Lahore, working with clients across time zones.</p>
+            
+            <div className="bg-[#eaf6fc] rounded-2xl p-6 flex flex-col sm:flex-row gap-6 items-start border border-brand/10">
+               <div className="w-24 h-28 shrink-0 bg-white rounded-xl overflow-hidden border border-line">
+                  <div className="w-full h-full bg-slate-200 flex items-center justify-center text-[10px] text-slate-text">CEO Image</div>
+               </div>
+               <div>
+                  <Quote size={20} className="text-brand/40 mb-2" />
+                  <p className="text-[14px] text-ink font-medium leading-relaxed mb-3">"Whether you are starting a project, joining our team or partnering with us, you will find people who keep their word and stay long after launch."</p>
+                  <p className="text-[13px] font-bold text-ink">Muhammad Hamid Ejaz</p>
+                  <p className="text-[11px] text-slate-text">Chief Executive Officer</p>
+               </div>
+            </div>
+          </div>
+          
+          <div className="relative">
+             <div className="rounded-2xl overflow-hidden border border-line shadow-lg">
+               <img src={peopleTeamImage} alt="H3 team celebrating a certified team leader" className="w-full aspect-[4/3] object-cover" />
+             </div>
+             <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm border border-line rounded-full px-4 py-2 flex items-center gap-2 shadow-md">
+                <Users size={14} className="text-brand" />
+                <span className="text-[11px] font-semibold text-ink">Team certificates at H3 Connect 2025, Karachi</span>
+             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 13. PARTNERS & MEMBERSHIPS */}
+      <section className="py-20 bg-[#f8fafc] border-y border-line">
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Partners and memberships</span></div>
+              <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-4">Recognised by the <br/><span className="text-brand">platforms we build on</span></h2>
+            </div>
+            <p className="text-[15px] text-slate-text max-w-sm">Official partnerships that give our clients direct access to Shopify and Meta tools.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { name: "Shopify Select Partner", desc: "Recognised by Shopify for the quality of our store and app work.", icon: ShoppingCart },
+              { name: "Meta Business Partner", desc: "Official WhatsApp Business API and Meta tools behind Textify and our apps.", icon: MessageSquare },
+              { name: "PSEB registered", desc: "Registered with the Pakistan Software Export Board.", icon: FileText },
+              { name: "P@SHA member", desc: "Member of Pakistan's IT industry association.", icon: Users },
+            ].map((item, i) => (
+              <div key={i} className="bg-white border border-line rounded-2xl p-6 flex flex-col items-start shadow-sm">
+                 <div className="w-full h-16 bg-[#f8fafc] rounded-xl flex items-center justify-center mb-6 text-slate-text">
+                    <item.icon size={28} />
+                 </div>
+                 <h4 className="text-[15px] font-bold text-ink mb-2 flex items-center gap-1.5"><CheckCircle size={14} className="text-brand" /> {item.name}</h4>
+                 <p className="text-[13px] text-slate-text leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 14. CONTACT SECTION */}
+      <section className="py-20 bg-[#1c9ad4] text-white">
+        <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-white/50"></div><span className="text-[12px] font-bold tracking-widest text-blue-100 uppercase">Contact</span></div>
+            <h2 className="text-4xl md:text-6xl font-semibold leading-[1.1] mb-6">Let's build <br/>something <br/>together</h2>
+            <p className="text-[16px] text-blue-100 leading-relaxed mb-8 max-w-md">Tell us what you need. We will come back with next steps and a free consultation.</p>
+            <div className="flex flex-wrap gap-4">
+               <Link to="/contact" className="bg-white text-[#1c9ad4] px-6 py-3 rounded-full font-bold hover:bg-gray-50 transition-colors">Get a free consultation</Link>
+               <Link to="#" className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">h3techs.com</Link>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+             <div className="bg-white rounded-2xl p-6 text-ink flex items-center gap-4 shadow-lg">
+                <div className="w-12 h-12 rounded-xl bg-brand-light flex items-center justify-center"><Mail size={24} className="text-brand" /></div>
+                <div>
+                  <p className="text-[11px] font-bold text-slate-text uppercase tracking-wider mb-1">Email</p>
+                  <p className="text-xl font-bold">info@h3techs.com</p>
+                </div>
+             </div>
+
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  { country: "United States", phone: "+1 (346) 771-4288", address: "1212 S Gordon St, Ste C, Alvin, TX 77511" },
+                  { country: "Karachi, Head Office", phone: "+92 21 3838 1016", address: "1st Floor 61 T, Block 6, PECHS, Karachi" },
+                  { country: "Lahore", phone: "+92 42 3806 8089", address: "160 Pine Avenue, Lahore" },
+                  { country: "United Arab Emirates", phone: "Dubai office", address: "For clients and partners in the Gulf" },
+                ].map((loc, i) => (
+                  <div key={i} className="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm">
+                     <p className="text-[10px] font-bold text-blue-100 uppercase tracking-wider mb-1">{loc.country}</p>
+                     <p className="text-[15px] font-bold text-white mb-1">{loc.phone}</p>
+                     <p className="text-[11px] text-blue-100 leading-tight">{loc.address}</p>
+                  </div>
+                ))}
+             </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
