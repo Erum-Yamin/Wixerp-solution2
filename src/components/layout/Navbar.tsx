@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import logo from '../../assets/logo.jpg'; // <-- Apna path check kar lena
 import { 
   ChevronDown, ArrowRight, Menu, X, Phone, Mail, 
@@ -34,6 +34,12 @@ export default function Navbar() {
 
   const currentServiceTab = servicesTabs.find(t => t.id === activeServiceTab) || servicesTabs[0];
 
+  // NavLink style helper for active highlight
+  const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
+    `text-sm font-medium py-4 border-b-2 transition-colors ${
+      isActive ? 'text-brand border-brand' : 'text-ink border-transparent hover:text-brand'
+    }`;
+
   return (
     <div className="w-full flex flex-col sticky top-0 z-50">
       {/* TOP BAR */}
@@ -49,16 +55,19 @@ export default function Navbar() {
       <header className="bg-white border-b border-line py-3 px-4 shadow-sm relative">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
-          <Link to="/" className="flex items-center shrink-0">
+          <NavLink to="/" className="flex items-center shrink-0">
             <img src={logo} alt="Wixerp Logo" className="h-10 md:h-12 w-auto object-contain" />
-          </Link>
+          </NavLink>
 
           <nav className="hidden lg:flex items-center gap-8">
-            {/* SERVICES DROPDOWN */}
+            {/* HOME LINK */}
+            <NavLink to="/" className={navLinkStyle} end>Home</NavLink>
+
+            {/* SERVICES DROPDOWN (Click to open /services, Hover for dropdown) */}
             <div className="relative group" onMouseEnter={() => setActiveDropdown('services')} onMouseLeave={() => setActiveDropdown(null)}>
-              <button className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4">
+              <NavLink to="/services" className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4 border-b-2 border-transparent">
                 Services <ChevronDown size={14} className={`transition-transform ${activeDropdown === 'services' ? 'rotate-180' : ''}`} />
-              </button>
+              </NavLink>
               {activeDropdown === 'services' && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-[800px] bg-white border border-line rounded-2xl shadow-2xl flex overflow-hidden z-50">
                   <div className="w-[220px] bg-[#f8fafc] border-r border-line py-4 flex flex-col shrink-0">
@@ -84,7 +93,7 @@ export default function Navbar() {
 
             {/* Company Dropdown */}
             <div className="relative group" onMouseEnter={() => setActiveDropdown('company')} onMouseLeave={() => setActiveDropdown(null)}>
-              <button className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4">Company <ChevronDown size={14} className={`transition-transform ${activeDropdown === 'company' ? 'rotate-180' : ''}`} /></button>
+              <button className="flex items-center gap-1 text-sm font-medium text-ink hover:text-brand py-4 border-b-2 border-transparent">Company <ChevronDown size={14} className={`transition-transform ${activeDropdown === 'company' ? 'rotate-180' : ''}`} /></button>
               {activeDropdown === 'company' && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 w-[380px] bg-white border border-line rounded-xl shadow-xl p-4 flex flex-col gap-1">
                   {companyData.map((item, i) => (
@@ -96,8 +105,12 @@ export default function Navbar() {
                 </div>
               )}
             </div>
+            <NavLink to="/blogs" className={navLinkStyle}>Blogs</NavLink>
+            <NavLink to="/portfolio" className={navLinkStyle}>Portfolio</NavLink>
+            <NavLink to="/careers" className={navLinkStyle}>Careers</NavLink>
 
-            <Link to="/contact-us" className="text-sm font-medium text-ink hover:text-brand py-4">Contact</Link>
+            {/* CONTACT LINK */}
+            <NavLink to="/contact-us" className={navLinkStyle}>Contact</NavLink>
           </nav>
 
           <div className="hidden lg:block shrink-0">
@@ -124,6 +137,8 @@ export default function Navbar() {
             className="absolute left-0 right-0 top-full z-50 max-h-[calc(100vh-7rem)] overflow-y-auto border-t border-line bg-white shadow-xl lg:hidden"
           >
             <div className="mx-auto max-w-7xl px-4 py-3">
+              <NavLink to="/" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => `block border-b border-line py-3 font-medium ${isActive ? 'text-brand' : 'text-ink'}`}>Home</NavLink>
+              
               <button
                 type="button"
                 aria-expanded={activeDropdown === 'services'}
@@ -179,9 +194,15 @@ export default function Navbar() {
                 </div>
               )}
 
-              <Link to="/contact-us" onClick={() => setIsMobileMenuOpen(false)} className="block border-b border-line py-3 font-medium text-ink">
+              <NavLink to="/blogs" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => `block border-b border-line py-3 font-medium ${isActive ? 'text-brand' : 'text-ink'}`}>
+                Blogs
+              </NavLink>
+              <NavLink to="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => `block border-b border-line py-3 font-medium ${isActive ? 'text-brand' : 'text-ink'}`}>
+                Portfolio
+              </NavLink>
+              <NavLink to="/contact-us" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => `block border-b border-line py-3 font-medium ${isActive ? 'text-brand' : 'text-ink'}`}>
                 Contact
-              </Link>
+              </NavLink>
               <Link
                 to="/contact-us"
                 onClick={() => setIsMobileMenuOpen(false)}

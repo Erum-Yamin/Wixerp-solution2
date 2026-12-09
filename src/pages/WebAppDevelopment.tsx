@@ -57,7 +57,7 @@ export default function WebAppDevelopment() {
   return (
     <>
       <Helmet>
-        <title>Custom Software Development | Web Apps & SaaS | H3 Technologies</title>
+        <title>Custom Software Development | Web Apps & SaaS | Wixerp</title>
       </Helmet>
 
       <WebAppHero />
@@ -66,11 +66,11 @@ export default function WebAppDevelopment() {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we offer</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Web App Development services</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Web App Development <span className="text-blue-brand-light">services</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {webAppServices.map((item, i) => (
               <div key={i} className="border border-line rounded-2xl p-6 hover:shadow-md transition-shadow bg-white">
-                <span className="text-brand text-[13px] font-bold block mb-3">{item.num}</span>
+                <span className="text-blue-brand-light text-[13px] font-bold block mb-3">{item.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{item.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{item.desc}</p>
               </div>
@@ -82,13 +82,13 @@ export default function WebAppDevelopment() {
       {/* 2. EVERY PROJECT INCLUDES */}
       <section className="py-16 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="bg-[#eaf6fc] rounded-3xl p-8 md:p-12 border border-[#1c9ad4]/20">
+          <div className="bg-blue-light rounded-3xl p-8 md:p-12 border border-blue-brand/20">
             <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Every project includes</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">More than code: a working solution</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">More than code: a <span className="text-blue-brand-light">working solution</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {inclusions.map((item, i) => (
                 <div key={i} className="bg-white rounded-2xl p-5 border border-line shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-3"><item.icon size={20} className="text-brand" /></div>
+                  <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center mb-3"><item.icon size={20} className="text-blue-brand-light" /></div>
                   <h4 className="text-[14px] font-bold text-ink mb-1.5">{item.title}</h4>
                   <p className="text-[12px] text-slate-text leading-relaxed">{item.desc}</p>
                 </div>
@@ -102,11 +102,11 @@ export default function WebAppDevelopment() {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">How we work</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">From first call to launch</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">From first call to <span className="text-blue-brand-light">launch</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             {steps.map((step, i) => (
               <div key={i} className="bg-[#f8fafc] border border-line rounded-2xl p-6 shadow-sm">
-                <span className="text-brand text-[13px] font-bold block mb-3">{step.num}</span>
+                <span className="text-blue-brand-light text-[13px] font-bold block mb-3">{step.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{step.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{step.desc}</p>
               </div>
@@ -115,7 +115,7 @@ export default function WebAppDevelopment() {
           <div>
             <h4 className="text-[13px] font-bold text-ink mb-3">Tools and technology</h4>
             <div className="flex flex-wrap gap-2">
-              {tools.map((tool, i) => (<span key={i} className="bg-white border border-line px-4 py-1.5 rounded-full text-[12px] font-medium text-ink shadow-sm">{tool}</span>))}
+              {tools.map((tool, i) => (<span key={i} className="bg-white border border-line px-4 py-1.5 rounded-full text-[12px] font-medium text-ink shadow-sm hover:border-blue-brand-light transition-colors">{tool}</span>))}
             </div>
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function WebAppDevelopment() {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
               <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Recent Work</span></div>
-              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Projects we've delivered</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Projects we've <span className="text-blue-brand-light">delivered</span></h2>
             </div>
             <Link to="#" className="bg-white border border-line px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-mist transition-colors flex items-center gap-2 w-fit">All case studies <ArrowRight size={16} /></Link>
           </div>
@@ -138,7 +138,7 @@ export default function WebAppDevelopment() {
                   <div className="w-10 h-10 rounded-full bg-mist flex items-center justify-center font-bold text-slate-text shrink-0 border border-line">{item.logo}</div>
                   <h4 className="text-[14px] font-bold text-ink">{item.name}</h4>
                 </div>
-                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
+                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-blue-brand-light opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
               </div>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default function WebAppDevelopment() {
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">FAQ</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">Web App Development: common questions</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">Web App Development: <span className="text-blue-brand-light">common questions</span></h2>
           </div>
           <div className="lg:col-span-7 space-y-4">
             {faqs.map((faq, i) => (
@@ -169,10 +169,10 @@ export default function WebAppDevelopment() {
           <h3 className="text-[15px] font-bold text-ink mb-4">Related services</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {related.map((item, i) => (
-              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-brand transition-colors bg-white group">
-                <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-brand" /></div>
-                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-brand">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
-                <ArrowRight size={16} className="text-slate-text group-hover:text-brand shrink-0" />
+              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-blue-brand-light transition-colors bg-white group">
+                <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-blue-brand-light" /></div>
+                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-blue-brand-light">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
+                <ArrowRight size={16} className="text-slate-text group-hover:text-blue-brand-light shrink-0" />
               </Link>
             ))}
           </div>

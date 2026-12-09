@@ -23,13 +23,13 @@ export default function CompanyProfile() {
       </Helmet>
 
       {/* 1. HERO SECTION */}
-      <section className="relative bg-[#159bd0] py-20 md:py-28 overflow-hidden">
+      <section className="relative bg-brand py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none opacity-20" style={{ backgroundImage: `radial-gradient(circle, #ffffff 1px, transparent 1px)`, backgroundSize: '20px 20px' }} />
         
         <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="flex items-center gap-2 mb-8">
-              <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-[#159bd0] font-bold text-lg">h3</div>
+              <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-brand font-bold text-lg">h3</div>
               <div className="flex flex-col leading-none">
                 <span className="text-white font-bold text-xl tracking-wide">Technologies</span>
                 <span className="text-[9px] text-white/80 tracking-widest uppercase">Trusted. Reliable. Result.</span>
@@ -63,7 +63,7 @@ export default function CompanyProfile() {
 
           <div className="hidden lg:flex justify-center items-center relative h-[400px]">
             <div className="absolute z-20 w-24 h-24 bg-white rounded-2xl shadow-xl flex flex-col items-center justify-center">
-              <span className="text-[#159bd0] font-bold text-2xl">h3</span>
+              <span className="text-brand font-bold text-2xl">h3</span>
               <span className="text-[6px] text-gray-500 uppercase tracking-widest">Technologies</span>
             </div>
 
@@ -78,7 +78,7 @@ export default function CompanyProfile() {
                 { name: 'Teams', icon: Users },
               ].map((item, i) => (
                 <div key={i} className="bg-white rounded-full px-4 py-2 flex items-center gap-2 shadow-sm">
-                  <item.icon size={14} className="text-[#159bd0]" />
+                  <item.icon size={14} className="text-brand" />
                   <span className="text-[11px] text-slate-900 font-medium">{item.name}</span>
                 </div>
               ))}
@@ -110,7 +110,7 @@ export default function CompanyProfile() {
             </svg>
           </div>
         </div>
-        <div className="absolute bottom-6 right-6 bg-white text-[#159bd0] rounded-full px-4 py-2 flex items-center gap-2 cursor-pointer hover:bg-blue-50 transition-all shadow-sm">
+        <div className="absolute bottom-6 right-6 bg-white text-brand rounded-full px-4 py-2 flex items-center gap-2 cursor-pointer hover:bg-brand-light transition-all shadow-sm">
           <Download size={14} /> <span className="text-[12px] font-medium">Download PDF</span>
         </div>
       </section>
@@ -165,7 +165,7 @@ export default function CompanyProfile() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-             <div className="bg-[#1c9ad4] text-white rounded-2xl p-6 flex flex-col justify-between h-full shadow-lg">
+             <div className="bg-brand text-white rounded-2xl p-6 flex flex-col justify-between h-full shadow-lg">
                <div>
                  <div className="flex justify-between items-center mb-4">
                    <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center"><Code size={20} /></div>
@@ -251,8 +251,8 @@ export default function CompanyProfile() {
         </div>
       </section>
 
-      {/* 5. SHOPIFY SECTION (Blue) */}
-      <section className="py-20 bg-[#1c9ad4] text-white">
+      {/* 5. SHOPIFY SECTION */}
+      <section className="py-20 bg-brand text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
              <div className="bg-white rounded-xl p-3 w-fit mb-8 flex items-center gap-3">
@@ -260,7 +260,7 @@ export default function CompanyProfile() {
                 <div className="flex flex-col leading-tight"><span className="text-[10px] font-bold text-black uppercase">Shopify</span><span className="text-[9px] text-gray-500 uppercase">Select Partner</span></div>
              </div>
              <h2 className="text-4xl md:text-5xl font-bold leading-tight mb-6">A Shopify Select <br/>Partner, and an <br/>app maker too</h2>
-             <p className="text-[16px] text-blue-100 leading-relaxed mb-10 max-w-lg">From a first store to Shopify Plus, for brands in the US, UK, Europe and beyond. We publish our own apps on the Shopify App Store, so we know the platform from the inside.</p>
+             <p className="text-[16px] text-white/80 leading-relaxed mb-10 max-w-lg">From a first store to Shopify Plus, for brands in the US, UK, Europe and beyond. We publish our own apps on the Shopify App Store, so we know the platform from the inside.</p>
              
              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                {[
@@ -271,7 +271,7 @@ export default function CompanyProfile() {
                ].map((stat, i) => (
                  <div key={i} className="bg-white/10 border border-white/20 rounded-xl p-3">
                    <p className="text-xl font-bold text-white mb-1">{stat.val}</p>
-                   <p className="text-[10px] text-blue-100 leading-tight">{stat.label}</p>
+                   <p className="text-[10px] text-white/80 leading-tight">{stat.label}</p>
                  </div>
                ))}
              </div>
@@ -463,7 +463,7 @@ export default function CompanyProfile() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-            <div className="bg-[#1c9ad4] rounded-xl p-4 text-white"><p className="text-2xl font-bold mb-1">4.9★</p><p className="text-[11px] opacity-80">Average rating</p></div>
+            <div className="bg-brand rounded-xl p-4 text-white"><p className="text-2xl font-bold mb-1">4.9★</p><p className="text-[11px] opacity-80">Average rating</p></div>
             <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">486+</p><p className="text-[11px] text-slate-text">Merchant reviews</p></div>
             <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">25+</p><p className="text-[11px] text-slate-text">Apps published</p></div>
             <div className="bg-[#f0f9ff] border border-brand/20 rounded-xl p-4"><p className="text-2xl font-bold text-ink mb-1">4</p><p className="text-[11px] text-slate-text">With the Built for Shopify badge</p></div>
@@ -526,7 +526,7 @@ export default function CompanyProfile() {
               { stat: "+3%", desc: "delivery rate on COD orders", brand: "SNAPLET", tag: "Beauty, Spain", detail: "COD confirmation and delivery updates on WhatsApp.", result: "-20% refused and returned parcels" },
             ].map((item, i) => (
               <div key={i} className="border border-line rounded-2xl overflow-hidden flex flex-col bg-white shadow-sm">
-                <div className="bg-[#1c9ad4] p-6 text-white">
+                <div className="bg-brand p-6 text-white">
                   <p className="text-4xl font-bold mb-1">{item.stat}</p>
                   <p className="text-[11px] opacity-90">{item.desc}</p>
                 </div>
@@ -701,14 +701,14 @@ export default function CompanyProfile() {
       </section>
 
       {/* 14. CONTACT SECTION */}
-      <section className="py-20 bg-[#1c9ad4] text-white">
+      <section className="py-20 bg-brand text-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div>
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-white/50"></div><span className="text-[12px] font-bold tracking-widest text-blue-100 uppercase">Contact</span></div>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-white/50"></div><span className="text-[12px] font-bold tracking-widest text-white/80 uppercase">Contact</span></div>
             <h2 className="text-4xl md:text-6xl font-semibold leading-[1.1] mb-6">Let's build <br/>something <br/>together</h2>
-            <p className="text-[16px] text-blue-100 leading-relaxed mb-8 max-w-md">Tell us what you need. We will come back with next steps and a free consultation.</p>
+            <p className="text-[16px] text-white/80 leading-relaxed mb-8 max-w-md">Tell us what you need. We will come back with next steps and a free consultation.</p>
             <div className="flex flex-wrap gap-4">
-               <Link to="/contact" className="bg-white text-[#1c9ad4] px-6 py-3 rounded-full font-bold hover:bg-gray-50 transition-colors">Get a free consultation</Link>
+               <Link to="/contact" className="bg-white text-brand px-6 py-3 rounded-full font-bold hover:bg-gray-50 transition-colors">Get a free consultation</Link>
                <Link to="#" className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">h3techs.com</Link>
             </div>
           </div>
@@ -730,9 +730,9 @@ export default function CompanyProfile() {
                   { country: "United Arab Emirates", phone: "Dubai office", address: "For clients and partners in the Gulf" },
                 ].map((loc, i) => (
                   <div key={i} className="bg-white/10 border border-white/20 rounded-2xl p-4 backdrop-blur-sm">
-                     <p className="text-[10px] font-bold text-blue-100 uppercase tracking-wider mb-1">{loc.country}</p>
+                     <p className="text-[10px] font-bold text-white/80 uppercase tracking-wider mb-1">{loc.country}</p>
                      <p className="text-[15px] font-bold text-white mb-1">{loc.phone}</p>
-                     <p className="text-[11px] text-blue-100 leading-tight">{loc.address}</p>
+                     <p className="text-[11px] text-white/80 leading-tight">{loc.address}</p>
                   </div>
                 ))}
              </div>

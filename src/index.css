@@ -1,14 +1,30 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
 
 @theme {
+  /* Font */
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
-  --color-brand: #1c9ad4;
-  --color-brand-hover: #1582b5;
-  --color-brand-light: #eaf6fc;
+
+  /* Logo Colors */
+  --color-brand: #00a651;        /* Logo Green */
+  --color-brand-hover: #008f45;  /* Darker Green */
+  --color-brand-light: #e6f7ee;  /* Light Green */
+@theme {
+  /* ... baaki colors ... */
+  
+  --color-blue-brand: #1c9ad4;   /* Light Blue (Logo jaisa) */
+  --color-blue-hover: #1582b5;   /* Darker Blue for hover */
+  --color-blue-light: #eaf6fc;   /* Very Light Blue */
+  
+  /* ... baaki colors ... */
+}
+  /* Text Colors */
   --color-ink: #0b1324;
   --color-slate-text: #4a5870;
   --color-line: #e4eaf1;
   --color-mist: #f5f8fb;
+  
+  /* Border Radius */
   --radius-xl: 0.75rem;
 }
 
