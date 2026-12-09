@@ -29,7 +29,7 @@ export default function CompanyProfile() {
         <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="flex items-center gap-2 mb-8">
-              <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-brand font-bold text-lg">h3</div>
+              <div className="w-8 h-8 bg-white rounded flex items-center justify-center text-brand font-bold text-lg">wixerp</div>
               <div className="flex flex-col leading-none">
                 <span className="text-white font-bold text-xl tracking-wide">Technologies</span>
                 <span className="text-[9px] text-white/80 tracking-widest uppercase">Trusted. Reliable. Result.</span>
@@ -63,7 +63,7 @@ export default function CompanyProfile() {
 
           <div className="hidden lg:flex justify-center items-center relative h-[400px]">
             <div className="absolute z-20 w-24 h-24 bg-white rounded-2xl shadow-xl flex flex-col items-center justify-center">
-              <span className="text-brand font-bold text-2xl">h3</span>
+              <span className="text-brand font-bold text-2xl">Wixerp</span>
               <span className="text-[6px] text-gray-500 uppercase tracking-widest">Technologies</span>
             </div>
 
@@ -119,7 +119,7 @@ export default function CompanyProfile() {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div>
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">About H3</span></div>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">About wixerp</span></div>
             <h2 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] mb-6">One team for <br/>your <span className="text-brand">whole digital business</span></h2>
             <p className="text-[16px] text-slate-text leading-relaxed">Since 2010 we have built software that actually helps the business using it, and we stay with our clients long after launch.</p>
           </div>
@@ -664,7 +664,7 @@ export default function CompanyProfile() {
              </div>
              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm border border-line rounded-full px-4 py-2 flex items-center gap-2 shadow-md">
                 <Users size={14} className="text-brand" />
-                <span className="text-[11px] font-semibold text-ink">Team certificates at H3 Connect 2025, Karachi</span>
+                <span className="text-[11px] font-semibold text-ink">Team certificates at wixerp Connect 2025, Karachi</span>
              </div>
           </div>
         </div>
@@ -709,7 +709,7 @@ export default function CompanyProfile() {
             <p className="text-[16px] text-white/80 leading-relaxed mb-8 max-w-md">Tell us what you need. We will come back with next steps and a free consultation.</p>
             <div className="flex flex-wrap gap-4">
                <Link to="/contact" className="bg-white text-brand px-6 py-3 rounded-full font-bold hover:bg-gray-50 transition-colors">Get a free consultation</Link>
-               <Link to="#" className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">h3techs.com</Link>
+               <Link to="#" className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-bold hover:bg-white/10 transition-colors">wixerp.com</Link>
             </div>
           </div>
 
@@ -718,7 +718,7 @@ export default function CompanyProfile() {
                 <div className="w-12 h-12 rounded-xl bg-brand-light flex items-center justify-center"><Mail size={24} className="text-brand" /></div>
                 <div>
                   <p className="text-[11px] font-bold text-slate-text uppercase tracking-wider mb-1">Email</p>
-                  <p className="text-xl font-bold">info@h3techs.com</p>
+                  <p className="text-xl font-bold">info@wixerp.com</p>
                 </div>
              </div>
 

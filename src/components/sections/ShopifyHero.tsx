@@ -75,7 +75,7 @@ export default function ShopifyHero() {
                   <span className="flex items-center gap-1 text-xs font-bold text-ink"><Star size={12} className="fill-yellow-400 text-yellow-400"/> 4.9</span>
                 </div>
                 
-                <h3 className="text-xl font-bold text-ink mb-5">Apps by H3 Technologies</h3>
+                <h3 className="text-xl font-bold text-ink mb-5">Apps by wixerp Technologies</h3>
 
                 {/* App Grid (Icons ke saath) */}
                 <div className="grid grid-cols-4 gap-3 mb-6">

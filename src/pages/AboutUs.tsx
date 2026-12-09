@@ -1,6 +1,8 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowRight, User, Layers, Globe, Quote, Eye, Target, MessageSquare, Wrench, FileText, Heart, ArrowUpRight, CheckCircle, Star, ShoppingBag, Shield } from 'lucide-react';
+import ceoImage from '../assets/CEO.jpg';
+import mapImage from '../assets/Map.jpg';
 
 export default function AboutUs() {
   return (
@@ -118,8 +120,7 @@ export default function AboutUs() {
           <div className="bg-white border border-line rounded-3xl p-8 md:p-12 shadow-sm flex flex-col md:flex-row gap-10 items-center">
             <div className="w-full md:w-[300px] shrink-0">
               <div className="aspect-[4/5] bg-mist rounded-2xl overflow-hidden relative">
-                 {/* Image Placeholder */}
-                 <div className="absolute inset-0 flex items-center justify-center text-slate-text text-sm font-medium bg-slate-200">CEO Image</div>
+                <img src={ceoImage} alt="wixerp Technologies CEO" className="absolute inset-0 w-full h-full object-cover" />
               </div>
             </div>
             <div>
@@ -137,7 +138,7 @@ export default function AboutUs() {
               <div className="flex items-center justify-between border-t border-line pt-4">
                 <div>
                   <p className="text-[15px] font-bold text-ink">Muhammad Hamid Ejaz</p>
-                  <p className="text-[13px] text-slate-text">Chief Executive Officer, H3 Technologies</p>
+                  <p className="text-[13px] text-slate-text">Chief Executive Officer, wixerp Technologies</p>
                 </div>
                 <div className="w-8 h-8 rounded bg-[#0a66c2] flex items-center justify-center text-white cursor-pointer hover:bg-blue-700"><span className="text-[12px] font-bold">in</span></div>
               </div>
@@ -240,8 +241,8 @@ export default function AboutUs() {
           <h2 className="text-3xl md:text-5xl font-semibold text-ink leading-tight mb-4">Four offices, one team</h2>
           <p className="text-[15px] text-slate-text max-w-2xl mx-auto mb-12">Clients work with us from anywhere. Between our offices we cover US, Gulf and Pakistan working hours.</p>
           
-          <div className="relative w-full max-w-4xl mx-auto h-[300px] bg-[#e5e5e5] rounded-2xl overflow-hidden opacity-80 flex items-center justify-center border border-line">
-             <span className="text-slate-text font-medium">World Map Graphic with Location Dots</span>
+          <div className="relative w-full max-w-4xl mx-auto h-[300px] rounded-2xl overflow-hidden border border-line">
+            <img src={mapImage} alt="World map showing the regions where H3 Technologies works" className="absolute inset-0 w-full h-full object-cover" />
           </div>
         </div>
       </section>

@@ -117,63 +117,94 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. ABOUT & CENTRAL HUB */}
+      {/* 4. ABOUT & CENTRAL HUB (Updated) */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <div className="flex items-center justify-center gap-3 mb-4">
             <div className="w-6 h-[2px] bg-brand"></div>
-            <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">About H3 Technologies</span>
+            <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">About Wixerp Technologies</span>
           </div>
           <h2 className="text-3xl md:text-5xl font-semibold text-ink leading-tight mb-4">Complete business <br/> solutions. <span className="text-brand">One team.</span></h2>
-          <p className="text-[15px] text-slate-text leading-relaxed max-w-3xl mx-auto mb-12">H3 Technologies has been building software since 2010. Today we are a Meta Business Partner and a Shopify Select Partner, with offices in Houston (USA), Dubai (UAE), Karachi and Lahore (Pakistan). We build for clients, we place experts in their teams, and we run our own software products.</p>
+          <p className="text-[15px] text-slate-text leading-relaxed max-w-3xl mx-auto mb-12">Wixerp Technologies has been building software since 2010. Today we are a Meta Business Partner and a Shopify Select Partner, with offices in Houston (USA), Dubai (UAE), Karachi and Lahore (Pakistan). We build for clients, we place experts in their teams, and we run our own software products.</p>
 
-          {/* Central Hub Diagram */}
-          <div className="relative max-w-4xl mx-auto h-[350px] bg-[#f8fafc] rounded-3xl border border-line p-6 flex justify-between items-center">
-             <div className="w-[35%] space-y-3">
-               <p className="text-[9px] font-bold tracking-widest text-slate-text uppercase text-left mb-3">What we build for you</p>
-               {[
-                 { title: "Websites & apps", desc: "Design and custom builds", icon: Code },
-                 { title: "Shopify stores", desc: "New stores, revamps, migrations", icon: ShoppingCart },
-                 { title: "Mobile apps", desc: "iOS and Android", icon: Smartphone },
-                 { title: "Dedicated teams", desc: "Our experts inside your team", icon: Users },
-               ].map((item, i) => (
-                 <div key={i} className="bg-white border border-line rounded-full px-4 py-2 flex items-center gap-3 shadow-sm">
-                   <div className="w-6 h-6 rounded-full bg-blue-light flex items-center justify-center text-blue-brand-light shrink-0"><item.icon size={12} /></div>
-                   <div className="text-left"><p className="text-[11px] font-bold text-ink">{item.title}</p><p className="text-[9px] text-slate-text">{item.desc}</p></div>
-                 </div>
-               ))}
-             </div>
+          {/* Central Hub Diagram with Lines */}
+          <div className="relative max-w-5xl mx-auto bg-[#f8fafc] rounded-3xl border border-line p-8 md:p-12">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4">
+              
+              {/* Left Side: What we build for you */}
+              <div className="w-full md:w-[35%] space-y-4 relative z-10">
+                <p className="text-[9px] font-bold tracking-widest text-slate-text uppercase text-left mb-3">What we build for you</p>
+                {[
+                  { title: "Websites & apps", desc: "Design and custom builds", icon: Code },
+                  { title: "Shopify stores", desc: "New stores, revamps, migrations", icon: ShoppingCart },
+                  { title: "Mobile apps", desc: "iOS and Android", icon: Smartphone },
+                  { title: "Dedicated teams", desc: "Our experts inside your team", icon: Users },
+                ].map((item, i) => (
+                  <div key={i} className="bg-white border border-line rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm relative">
+                    <div className="w-8 h-8 rounded-lg bg-blue-light flex items-center justify-center text-blue-brand shrink-0"><item.icon size={14} /></div>
+                    <div className="text-left">
+                      <p className="text-[12px] font-bold text-ink">{item.title}</p>
+                      <p className="text-[10px] text-slate-text">{item.desc}</p>
+                    </div>
+                    {/* Connecting Dot (Right side) */}
+                    <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-brand"></div>
+                  </div>
+                ))}
+              </div>
 
-             <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-white rounded-2xl shadow-xl border border-line flex flex-col items-center justify-center z-10">
-                <div className="w-10 h-10 bg-brand rounded-lg flex items-center justify-center text-white font-bold text-lg mb-1">h3</div>
-                <p className="text-[7px] text-slate-text uppercase tracking-widest">One team</p>
-             </div>
+              {/* Center: Logo */}
+              <div className="relative z-20 w-28 h-28 bg-white rounded-3xl shadow-xl border border-line flex flex-col items-center justify-center shrink-0">
+                <div className="w-12 h-12 bg-brand rounded-xl flex items-center justify-center text-white font-bold text-2xl mb-1">h3</div>
+                <p className="text-[8px] text-slate-text uppercase tracking-widest">One team</p>
+                {/* Connecting Dots (Left & Right) */}
+                <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-brand"></div>
+                <div className="absolute -right-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-brand"></div>
+              </div>
 
-             <div className="w-[35%] space-y-3">
-               <p className="text-[9px] font-bold tracking-widest text-slate-text uppercase text-left mb-3">Products we run</p>
-               {[
-                 { title: "Textify", desc: "One inbox for every conversation", icon: MessageSquare, bg: 'bg-orange-500' },
-                 { title: "Cloud Call", desc: "Business phone system in the cloud", icon: Globe, bg: 'bg-blue-500' },
-                 { title: "ISP Boost", desc: "RADIUS and billing platform for ISPs", icon: Cloud, bg: 'bg-indigo-500' },
-                 { title: "25+ Shopify apps", desc: "On the Shopify App Store", icon: ShoppingCart, bg: 'bg-black' },
-               ].map((item, i) => (
-                 <div key={i} className="bg-white border border-line rounded-full px-4 py-2 flex items-center gap-3 shadow-sm">
-                   <div className={`w-6 h-6 rounded-full ${item.bg} flex items-center justify-center text-white shrink-0`}><item.icon size={12} /></div>
-                   <div className="text-left"><p className="text-[11px] font-bold text-ink">{item.title}</p><p className="text-[9px] text-slate-text">{item.desc}</p></div>
-                 </div>
-               ))}
-             </div>
+              {/* Right Side: Products we run */}
+              <div className="w-full md:w-[35%] space-y-4 relative z-10">
+                <p className="text-[9px] font-bold tracking-widest text-slate-text uppercase text-left mb-3">Products we run</p>
+                {[
+                  { title: "Textify", desc: "One inbox for every conversation", icon: MessageSquare, bg: 'bg-orange-500' },
+                  { title: "Cloud Call", desc: "Business phone system in the cloud", icon: Globe, bg: 'bg-blue-500' },
+                  { title: "ISP Boost", desc: "RADIUS and billing platform for ISPs", icon: Cloud, bg: 'bg-indigo-500' },
+                  { title: "25+ Shopify apps", desc: "On the Shopify App Store", icon: ShoppingCart, bg: 'bg-black' },
+                ].map((item, i) => (
+                  <div key={i} className="bg-white border border-line rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm relative">
+                    {/* Connecting Dot (Left side) */}
+                    <div className="absolute -left-1.5 top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-blue-brand"></div>
+                    <div className={`w-8 h-8 rounded-lg ${item.bg} flex items-center justify-center text-white shrink-0`}><item.icon size={14} /></div>
+                    <div className="text-left">
+                      <p className="text-[12px] font-bold text-ink">{item.title}</p>
+                      <p className="text-[10px] text-slate-text">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* SVG Lines (Connecting) */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none hidden md:block" style={{ strokeWidth: 1.5 }}>
+              <line x1="35%" y1="25%" x2="43%" y2="50%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="35%" y1="42%" x2="43%" y2="50%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="35%" y1="58%" x2="43%" y2="50%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="35%" y1="75%" x2="43%" y2="50%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="57%" y1="50%" x2="65%" y2="25%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="57%" y1="50%" x2="65%" y2="42%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="57%" y1="50%" x2="65%" y2="58%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+              <line x1="57%" y1="50%" x2="65%" y2="75%" stroke="#1c9ad4" strokeDasharray="4 4" opacity="0.3" />
+            </svg>
           </div>
 
-          {/* Numbers */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 border-t border-line pt-8">
-            <div><p className="text-3xl font-bold text-blue-brand-light mb-1">16+</p><p className="text-[11px] text-slate-text">Years in business</p></div>
-            <div><p className="text-3xl font-bold text-blue-brand-light mb-1">25+</p><p className="text-[11px] text-slate-text">Own Shopify apps</p></div>
-            <div><p className="text-3xl font-bold text-blue-brand-light mb-1">486+</p><p className="text-[11px] text-slate-text">Merchant reviews</p></div>
-            <div><p className="text-3xl font-bold text-blue-brand-light mb-1">4.9</p><p className="text-[11px] text-slate-text">Average app rating</p></div>
+          {/* Numbers with Dividers */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 mt-12 border-t border-line pt-8 max-w-4xl mx-auto">
+            <div className="text-center border-r border-line px-4"><p className="text-3xl font-bold text-blue-brand-light mb-1">16+</p><p className="text-[11px] text-slate-text">Years in business</p></div>
+            <div className="text-center border-r border-line px-4"><p className="text-3xl font-bold text-blue-brand-light mb-1">25+</p><p className="text-[11px] text-slate-text">Own Shopify apps</p></div>
+            <div className="text-center border-r border-line px-4"><p className="text-3xl font-bold text-blue-brand-light mb-1">486+</p><p className="text-[11px] text-slate-text">Merchant reviews</p></div>
+            <div className="text-center px-4"><p className="text-3xl font-bold text-blue-brand-light mb-1">4.9</p><p className="text-[11px] text-slate-text">Average app rating</p></div>
           </div>
           
-          <div className="flex flex-wrap justify-center items-center gap-6 mt-8 opacity-60">
+          <div className="flex flex-wrap justify-center items-center gap-8 mt-8 opacity-60">
              <span className="text-sm font-bold text-ink">Meta Business Partner</span>
              <span className="text-sm font-bold text-ink">Shopify Select Partner</span>
              <span className="text-sm font-bold text-ink">PSEB Registered</span>
@@ -395,42 +426,65 @@ export default function Home() {
       </section>
 
       {/* 11. BLOGS */}
+            {/* 11. BLOGS */}
       <section className="py-20 bg-white border-t border-line">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex items-center justify-between mb-10">
             <div><div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">From our blog</span></div><h2 className="text-3xl md:text-4xl font-semibold text-ink">Guides from the team <br/> behind our products</h2></div>
-            <Link to="#" className="text-[14px] font-semibold text-brand flex items-center gap-1 hover:underline">All articles <ArrowRight size={14} /></Link>
+            <Link to="/blogs" className="text-[14px] font-semibold text-brand flex items-center gap-1 hover:underline">All articles <ArrowRight size={14} /></Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { title: "How much does it cost to build a mobile app in 2026? (US and UK prices)", desc: "A simple app costs about $5k to $50k in the US and £15k to £30k in the UK; medium and complex apps cost far more. Here is what drives...", date: "Nov 21, 2026", read: "7 min read" },
-              { title: "WhatsApp AI agent for business: how it answers customers 24/7 (and when it hands over to your team)", desc: "An AI agent answers your customers on WhatsApp in seconds, day and night, from your own products and policies. Here is what it does...", date: "Nov 21, 2026", read: "8 min read" },
-              { title: "WhatsApp Business API pricing in 2026: what you actually pay (and how to pay less)", desc: "WhatsApp API is billed per delivered message, by message type and the receiver's country. Here is what is free, what changed in October...", date: "Nov 21, 2026", read: "8 min read" },
+              { 
+                title: "How much does it cost to build a mobile app in 2026? (US and UK prices)", 
+                desc: "A simple app costs about $5k to $50k in the US and £15k to £30k in the UK; medium and complex apps cost far more. Here is what drives...", 
+                date: "Nov 21, 2026", 
+                read: "7 min read",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop"
+              },
+              { 
+                title: "WhatsApp AI agent for business: how it answers customers 24/7 (and when it hands over to your team)", 
+                desc: "An AI agent answers your customers on WhatsApp in seconds, day and night, from your own products and policies. Here is what it does...", 
+                date: "Nov 21, 2026", 
+                read: "8 min read",
+                image: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=600&h=400&fit=crop"
+              },
+              { 
+                title: "WhatsApp Business API pricing in 2026: what you actually pay (and how to pay less)", 
+                desc: "WhatsApp API is billed per delivered message, by message type and the receiver's country. Here is what is free, what changed in October...", 
+                date: "Nov 21, 2026", 
+                read: "8 min read",
+                image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop"
+              },
             ].map((blog, i) => (
-              <div key={i} className="bg-white border border-line rounded-2xl p-6 flex flex-col justify-between hover:shadow-md transition-shadow">
-                <div>
-                  <div className="bg-blue-light rounded-xl h-40 mb-4 flex items-center justify-center text-blue-brand-light/30"><PlayCircle size={40} /></div>
-                  <p className="text-[11px] text-slate-text mb-2">{blog.date} · {blog.read}</p>
-                  <h3 className="text-[16px] font-bold text-ink mb-2 leading-tight">{blog.title}</h3>
-                  <p className="text-[13px] text-slate-text leading-relaxed mb-4">{blog.desc}</p>
+              <div key={i} className="bg-white border border-line rounded-2xl overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
+                <div className="h-40 overflow-hidden">
+                  <img src={blog.image} alt={blog.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 </div>
-                <Link to="#" className="text-[13px] font-semibold text-brand flex items-center gap-1 hover:underline">Read article <ArrowRight size={14} /></Link>
+                <div className="p-6 flex flex-col justify-between flex-1">
+                  <div>
+                    <p className="text-[11px] text-slate-text mb-2">{blog.date} · {blog.read}</p>
+                    <h3 className="text-[16px] font-bold text-ink mb-2 leading-tight group-hover:text-brand transition-colors">{blog.title}</h3>
+                    <p className="text-[13px] text-slate-text leading-relaxed mb-4">{blog.desc}</p>
+                  </div>
+                  <Link to="/blogs" className="text-[13px] font-semibold text-brand flex items-center gap-1 hover:underline">Read article <ArrowRight size={14} /></Link>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 12. CTA */}
+            {/* 12. CTA */}
       <section className="py-20 px-4 md:px-8 bg-white border-t border-line">
-        <div className="max-w-7xl mx-auto bg-blue-brand-light rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
+        <div className="max-w-7xl mx-auto bg-[#1c9ad4] rounded-3xl p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Ready for a development partner you can rely on?</h2>
             <p className="text-white/90 text-lg leading-relaxed">Share a few details about your project and we will get back to you with next steps and a free quote.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 shrink-0">
             <Link to="/contact-us" className="bg-white text-brand px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors">Get a free consultation <ArrowRight size={18} /></Link>
-            <button className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">info@h3techs.com</button>
+            <button className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">info@wixerp.com</button>
           </div>
         </div>
       </section>

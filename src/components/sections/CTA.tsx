@@ -15,7 +15,7 @@ export default function CTA() {
             Get a free consultation <ArrowRight size={18} />
           </button>
           <button className="bg-transparent border border-white/50 text-white px-6 py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">
-            info@h3techs.com
+            info@wixerp.com
           </button>
         </div>
       </div>
