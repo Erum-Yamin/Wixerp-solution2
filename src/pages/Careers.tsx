@@ -2,8 +2,8 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, CheckCircle, GraduationCap, Briefcase, Crown, BookOpen, 
-  TrendingUp, Zap, User, Users, Target, MapPin, Phone, Mail, Search,
-  Code, PenTool, Shield, Headphones, Megaphone, DollarSign, Globe
+  TrendingUp, Zap, User, Users, Target, MapPin, Phone,
+  Code, PenTool, Shield, Headphones, Megaphone, DollarSign
 } from 'lucide-react';
 import { useState } from 'react';
 

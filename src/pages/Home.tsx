@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom';
 import { 
   ArrowRight, CheckCircle, Search, FileText, Code, Plug, GraduationCap, Settings, 
   ShoppingCart, Monitor, Layers, Smartphone, Cloud, Phone, Target, Users, 
-  PenTool, Megaphone, TrendingUp, MessageSquare, Headphones, Globe, Box, 
-  Truck, Star, MapPin, PlayCircle, Shield, Bell, Tag, Mail, LayoutDashboard, PhoneCall
+  PenTool, Megaphone, MessageSquare, Globe, Star, PlayCircle
 } from 'lucide-react';
 
 export default function Home() {

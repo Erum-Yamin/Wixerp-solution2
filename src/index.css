@@ -9,15 +9,11 @@
   --color-brand: #00a651;        /* Logo Green */
   --color-brand-hover: #008f45;  /* Darker Green */
   --color-brand-light: #e6f7ee;  /* Light Green */
-@theme {
-  /* ... baaki colors ... */
-  
+
   --color-blue-brand: #1c9ad4;   /* Light Blue (Logo jaisa) */
   --color-blue-hover: #1582b5;   /* Darker Blue for hover */
   --color-blue-light: #eaf6fc;   /* Very Light Blue */
-  
-  /* ... baaki colors ... */
-}
+
   /* Text Colors */
   --color-ink: #0b1324;
   --color-slate-text: #4a5870;
