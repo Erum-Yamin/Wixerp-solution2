@@ -6,46 +6,46 @@ import { useState } from 'react';
 
 // DATA
 const services = [
-  { num: "01", title: "Cross-platform apps", desc: "One Flutter or React Native codebase for iOS and Android, so you launch faster and spend less." },
-  { num: "02", title: "App design", desc: "Clear screens and flows designed and tested before any code is written." },
-  { num: "03", title: "Backend and APIs", desc: "Secure APIs, admin panels and push notifications to power your app." },
-  { num: "04", title: "Store publishing", desc: "App Store and Google Play listings, screenshots, privacy forms and review handled for you." },
-  { num: "05", title: "Companion apps", desc: "Mobile apps for your existing web platform, store or SaaS product." },
-  { num: "06", title: "Updates and support", desc: "OS updates, crash monitoring and new features after launch." },
+  { num: "01", title: "iOS and Android apps", desc: "Launch on both platforms from one Flutter or React Native project, saving development time and cost." },
+  { num: "02", title: "Product design", desc: "Plan easy-to-use screens and user journeys, then test the design before development begins." },
+  { num: "03", title: "App infrastructure", desc: "Power your product with secure APIs, useful admin tools, and timely push messages." },
+  { num: "04", title: "App store launch", desc: "We prepare your App Store and Google Play listings, screenshots, privacy details, and submissions." },
+  { num: "05", title: "Apps that extend your platform", desc: "Bring your website, online shop, or SaaS service to customers’ phones." },
+  { num: "06", title: "Ongoing app care", desc: "Keep your app healthy with operating system updates, crash checks, and new capabilities." },
 ];
 
 const inclusions = [
-  { title: "Clear plan and quote", desc: "Written scope and timeline before work starts.", icon: FileText },
-  { title: "Integrations included", desc: "Connected to the systems you already use.", icon: Code },
-  { title: "Handover and training", desc: "Your team learns how to run and update it.", icon: GraduationCap },
-  { title: "Support after launch", desc: "Fixes, improvements and growth, month after month.", icon: Settings },
+  { title: "A plan you can rely on", desc: "Agree on the deliverables, schedule, and price before development begins.", icon: FileText },
+  { title: "Fits your existing setup", desc: "Connect the app with the tools and services your team already depends on.", icon: Code },
+  { title: "A smooth handover", desc: "We walk your team through managing and maintaining the app.", icon: GraduationCap },
+  { title: "Ongoing guidance", desc: "Get help with fixes and refinements as your app and audience grow.", icon: Settings },
 ];
 
 const steps = [
-  { num: "01", title: "Discover", desc: "A short call to understand your goals, users and deadline. You get a written scope and a fixed quote." },
-  { num: "02", title: "Design", desc: "Wireframes and visual designs you review and approve before any code is written." },
-  { num: "03", title: "Build", desc: "Development in short sprints with regular demos, so you always see progress and there are no surprises." },
-  { num: "04", title: "Launch & grow", desc: "Testing, launch, training for your team, then support and improvements every month." },
+  { num: "01", title: "Plan together", desc: "We learn about your goals, audience, and timing, then provide a clear scope and agreed quote." },
+  { num: "02", title: "Map the experience", desc: "Review and approve the app’s structure and visual design before coding starts." },
+  { num: "03", title: "Build in stages", desc: "Regular demos during focused development cycles help you follow progress and share feedback." },
+  { num: "04", title: "Release and refine", desc: "We test and publish your app, show your team how to use it, and continue improving it." },
 ];
 
 const tools = ["Flutter", "React Native", "Swift", "Kotlin", "Firebase", "Laravel", "Node.js"];
 
 const works = [
-  { name: "EarthlySoul Elements", desc: "Custom Shopify product...", logo: "🌍" },
-  { name: "ZENVY", desc: "WhatsApp order confirmation with...", logo: "Z" },
-  { name: "Snaaplet", desc: "COD confirmation with Textify", logo: "S" },
-  { name: "RONIN", desc: "Automated COD order...", logo: "R" },
-  { name: "K-Linen", desc: "Robo call + WhatsApp...", logo: "K" },
-  { name: "LAAM", desc: "Shopify app & order notifications", logo: "L" },
+  { name: "EarthlySoul Elements", desc: "Custom Shopify product experience", logo: "🌍" },
+  { name: "ZENVY", desc: "WhatsApp order confirmation", logo: "Z" },
+  { name: "Snaaplet", desc: "Cash-on-delivery confirmation with Textify", logo: "S" },
+  { name: "RONIN", desc: "Automated cash-on-delivery orders", logo: "R" },
+  { name: "K-Linen", desc: "Automated calls and WhatsApp", logo: "K" },
+  { name: "LAAM", desc: "Shopify app and order updates", logo: "L" },
   { name: "ALDO", desc: "Systems integration", logo: "A" },
   { name: "Shomi", desc: "Custom apps & integrations", logo: "S" },
   { name: "Zubaidas", desc: "Ecommerce store", logo: "Z" },
 ];
 
 const faqs = [
-  { q: "Do you build native or cross-platform?", a: "Mostly cross-platform with Flutter or React Native, which suits most business apps. We use native code where a feature needs it." },
-  { q: "Will you publish the app for me?", a: "Yes, we handle the App Store and Google Play submission process, including screenshots, privacy forms and review." },
-  { q: "How much does a mobile app cost?", a: "Costs depend on complexity. Read our guide: How much mobile app development costs in the US and UK. We provide a free quote after understanding your needs." },
+  { q: "Should I choose native or cross-platform development?", a: "For many business apps, Flutter or React Native is a practical way to support both platforms. We can use native development when a feature calls for it." },
+  { q: "Can you take care of publishing the app?", a: "Yes. We prepare and submit your listings to Apple’s App Store and Google Play, including the required screenshots and privacy information." },
+  { q: "What budget should I expect for a mobile app?", a: "The cost depends on the features and complexity. Once we understand your needs, we’ll provide a free estimate and help you plan the scope." },
 ];
 
 export default function MobileAppDevelopment() {
@@ -62,12 +62,12 @@ export default function MobileAppDevelopment() {
       {/* 1. WHAT WE OFFER */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we offer</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Mobile App Development services</h2>
+          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we can create</span></div>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Mobile apps made for <span className="text-blue-brand">your customers</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((item, i) => (
               <div key={i} className="border border-line rounded-2xl p-6 hover:shadow-md transition-shadow bg-white">
-                <span className="text-brand text-[13px] font-bold block mb-3">{item.num}</span>
+                <span className="text-blue-brand text-[13px] font-bold block mb-3">{item.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{item.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{item.desc}</p>
               </div>
@@ -79,13 +79,13 @@ export default function MobileAppDevelopment() {
       {/* 2. EVERY PROJECT INCLUDES */}
       <section className="py-16 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="bg-[#eaf6fc] rounded-3xl p-8 md:p-12 border border-[#1c9ad4]/20">
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Every project includes</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">More than code: a working solution</h2>
+          <div className="bg-blue-light rounded-3xl p-8 md:p-12 border border-blue-brand/20">
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What comes with your project</span></div>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">Ready for more than <span className="text-blue-brand">the app stores</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {inclusions.map((item, i) => (
                 <div key={i} className="bg-white rounded-2xl p-5 border border-line shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-3"><item.icon size={20} className="text-brand" /></div>
+                  <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center mb-3"><item.icon size={20} className="text-blue-brand" /></div>
                   <h4 className="text-[14px] font-bold text-ink mb-1.5">{item.title}</h4>
                   <p className="text-[12px] text-slate-text leading-relaxed">{item.desc}</p>
                 </div>
@@ -98,19 +98,19 @@ export default function MobileAppDevelopment() {
       {/* 3. HOW WE WORK & TOOLS */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">How we work</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">From first call to launch</h2>
+          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our process</span></div>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">A thoughtful route from idea <span className="text-blue-brand">to release</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             {steps.map((step, i) => (
               <div key={i} className="bg-[#f8fafc] border border-line rounded-2xl p-6 shadow-sm">
-                <span className="text-brand text-[13px] font-bold block mb-3">{step.num}</span>
+                <span className="text-blue-brand text-[13px] font-bold block mb-3">{step.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{step.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
           <div>
-            <h4 className="text-[13px] font-bold text-ink mb-3">Tools and technology</h4>
+            <h4 className="text-[13px] font-bold text-ink mb-3">Technologies behind your app</h4>
             <div className="flex flex-wrap gap-2">
               {tools.map((tool, i) => (<span key={i} className="bg-white border border-line px-4 py-1.5 rounded-full text-[12px] font-medium text-ink shadow-sm">{tool}</span>))}
             </div>
@@ -123,10 +123,10 @@ export default function MobileAppDevelopment() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Recent Work</span></div>
-              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Projects we've delivered</h2>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">A few examples</span></div>
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Work we’re proud <span className="text-blue-brand">to share</span></h2>
             </div>
-            <Link to="#" className="bg-white border border-line px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-mist transition-colors flex items-center gap-2 w-fit">All case studies <ArrowRight size={16} /></Link>
+            <Link to="#" className="bg-white border border-line px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-mist transition-colors flex items-center gap-2 w-fit">See more projects <ArrowRight size={16} /></Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {works.map((item, i) => (
@@ -135,7 +135,7 @@ export default function MobileAppDevelopment() {
                   <div className="w-10 h-10 rounded-full bg-mist flex items-center justify-center font-bold text-slate-text shrink-0 border border-line">{item.logo}</div>
                   <h4 className="text-[14px] font-bold text-ink">{item.name}</h4>
                 </div>
-                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
+                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-blue-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
               </div>
             ))}
           </div>
@@ -146,8 +146,8 @@ export default function MobileAppDevelopment() {
       <section className="py-16 bg-[#f8fafc] border-t border-line">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">FAQ</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">Mobile App Development: common questions</h2>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Helpful answers</span></div>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">A few things to know about <span className="text-blue-brand">mobile apps</span></h2>
           </div>
           <div className="lg:col-span-7 space-y-4">
             {faqs.map((faq, i) => (
@@ -159,22 +159,22 @@ export default function MobileAppDevelopment() {
                 {openFaq === i && <p className="text-[14px] text-slate-text leading-relaxed pt-2 pr-10">{faq.a}</p>}
               </div>
             ))}
-            <p className="text-[13px] text-slate-text pt-4">Planning your budget? Read <a href="#" className="text-brand hover:underline">How much mobile app development costs in the US and UK.</a></p>
+            <p className="text-[13px] text-slate-text pt-4">Thinking about costs? Explore our guide to mobile app development pricing in the US and UK.</p>
           </div>
         </div>
         
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h3 className="text-[15px] font-bold text-ink mb-4">Related services</h3>
+          <h3 className="text-[15px] font-bold text-ink mb-4">More ways we can support you</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { title: "Shopify Development", desc: "New stores, redesigns, migrations and...", icon: ShoppingCart },
-              { title: "Custom Website Design", desc: "Fast, SEO-ready business websites...", icon: Monitor },
-              { title: "Ecommerce Development", desc: "Online stores on Shopify, WooCommerce...", icon: Layers },
+              { title: "Shopify Development", desc: "Create or improve your Shopify store.", icon: ShoppingCart },
+              { title: "Custom Website Design", desc: "Fast, search-friendly websites for business.", icon: Monitor },
+              { title: "Ecommerce Development", desc: "Build an online shop around your needs.", icon: Layers },
             ].map((item, i) => (
-              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-brand transition-colors bg-white group">
-                <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-brand" /></div>
-                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-brand">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
-                <ArrowRight size={16} className="text-slate-text group-hover:text-brand shrink-0" />
+              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-blue-brand transition-colors bg-white group">
+                <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-blue-brand" /></div>
+                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-blue-brand">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
+                <ArrowRight size={16} className="text-slate-text group-hover:text-blue-brand shrink-0" />
               </Link>
             ))}
           </div>

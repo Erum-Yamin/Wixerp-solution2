@@ -1,5 +1,6 @@
 import { ArrowRight, Mail, Phone, CheckCircle, Bell, LayoutDashboard, Search, Globe, ShoppingBag, ShieldCheck, Settings } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CaptchaForm from '../forms/CaptchaForm';
 
 export default function MobileAppHero() {
   return (
@@ -18,21 +19,21 @@ export default function MobileAppHero() {
           {/* Left Text */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[2px] bg-brand"></div>
+              <div className="w-8 h-[2px] bg-blue-brand"></div>
               <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Mobile App Development</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
-              Mobile app <br className="hidden md:block"/> development company <br className="hidden md:block"/> for iOS and Android
+            <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
+              iOS and Android apps <br /> built around your users
             </h1>
             <p className="text-[16px] text-slate-text leading-relaxed mb-8 max-w-lg">
-              We design and build mobile apps for iPhone and Android from one codebase, then publish them on the App Store and Google Play for you. Our own Textify app is live on both stores.
+              We create mobile experiences for iPhone and Android using a shared codebase, then help get them listed on the App Store and Google Play. Our own Textify app is available on both.
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
-              <Link to="#consultation-form" className="bg-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-brand-hover transition-colors">
-                Get a free consultation <ArrowRight size={16} />
+              <Link to="#consultation-form" className="bg-blue-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-blue-hover transition-colors">
+                Discuss your app idea <ArrowRight size={16} />
               </Link>
               <Link to="#" className="bg-white border border-line text-ink px-6 py-3 rounded-full font-semibold hover:bg-mist transition-colors">
-                See our work
+                Explore our projects
               </Link>
             </div>
           </div>
@@ -46,7 +47,7 @@ export default function MobileAppHero() {
               <div className="bg-white border border-line rounded-2xl p-4 shadow-sm w-[150px]">
                 <p className="text-[10px] font-bold text-slate-text uppercase tracking-widest mb-3">One Codebase</p>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 bg-[#eaf6fc] rounded flex items-center justify-center text-brand text-xs font-bold">F</div>
+                  <div className="w-6 h-6 bg-blue-light rounded flex items-center justify-center text-blue-brand text-xs font-bold">F</div>
                   <span className="text-[11px] font-semibold text-ink">Flutter</span>
                 </div>
                 <div className="flex items-center gap-2 mb-2">
@@ -73,7 +74,7 @@ export default function MobileAppHero() {
             <div className="relative w-[260px] md:w-[280px] shrink-0">
               {/* Top Badge */}
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-white border border-line rounded-full px-4 py-1.5 flex items-center gap-2 shadow-sm z-20 whitespace-nowrap">
-                <Bell size={12} className="text-brand" />
+                <Bell size={12} className="text-blue-brand" />
                 <span className="text-[11px] font-semibold text-ink">Push notifications</span>
               </div>
 
@@ -90,7 +91,7 @@ export default function MobileAppHero() {
                   <h3 className="text-lg font-bold text-ink mb-4">Welcome back, Emma.</h3>
 
                   {/* Blue Rewards Box */}
-                  <div className="bg-brand rounded-2xl p-4 mb-4 text-white shadow-sm">
+                  <div className="bg-blue-brand rounded-2xl p-4 mb-4 text-white shadow-sm">
                     <p className="text-[10px] opacity-80 mb-1">Reward points</p>
                     <p className="text-2xl font-bold mb-2">1,250</p>
                     <p className="text-[9px] bg-white/20 px-2 py-0.5 rounded-full inline-block">Gold member</p>
@@ -105,7 +106,7 @@ export default function MobileAppHero() {
                       { name: 'Support', icon: ShieldCheck }
                     ].map((item, i) => (
                       <div key={i} className="bg-[#f8fafc] border border-line p-3 rounded-xl flex flex-col items-center justify-center">
-                        <item.icon size={16} className="text-brand mb-1.5" />
+                        <item.icon size={16} className="text-blue-brand mb-1.5" />
                         <span className="text-[10px] font-semibold text-ink">{item.name}</span>
                       </div>
                     ))}
@@ -135,53 +136,61 @@ export default function MobileAppHero() {
         <div id="consultation-form" className="bg-white rounded-3xl border border-line p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 shadow-sm">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[2px] bg-brand"></div>
-              <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Free Consultation</span>
+              <div className="w-8 h-[2px] bg-blue-brand"></div>
+              <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Let’s plan your app</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">
-              Get a free consultation for mobile app development
+              Let’s create an app your customers will enjoy using
             </h2>
             <p className="text-slate-text leading-relaxed mb-8">
-              Tell us a little about your project. We will get back to you with questions, a timeline and a free quote.
+              Tell us what you’re planning. We’ll follow up to learn more, talk through timing, and prepare a free estimate.
             </p>
             <div className="space-y-3 text-sm text-slate-text">
-              <p className="flex items-center gap-2"><Mail size={16} className="text-brand"/> info@h3techs.com</p>
-              <p className="flex items-center gap-2"><Phone size={16} className="text-brand"/> +1 (346) 771-4288 (US)</p>
+              <p className="flex items-center gap-2"><Mail size={16} className="text-blue-brand"/> info@h3techs.com</p>
+              <p className="flex items-center gap-2"><Phone size={16} className="text-blue-brand"/> +1 (346) 771-4288 (US)</p>
             </div>
           </div>
           
-          <form className="space-y-4">
+          <CaptchaForm
+            className="space-y-4"
+            renderSubmit={(isVerifying) => (
+              <div className="flex items-center justify-between pt-2">
+                <p className="text-[11px] text-slate-text">We’ll keep your information confidential.</p>
+                <button type="submit" disabled={isVerifying} className="bg-blue-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-hover transition-colors disabled:opacity-60">Send your enquiry</button>
+              </div>
+            )}
+          >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Full name</label>
-                <input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Work email</label>
-                <input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label>
-                <input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Country</label>
-                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text">
                   <option>Select your country</option>
                   <option>United States</option>
                   <option>Pakistan</option>
                 </select>
               </div>
             </div>
-            <div className="flex items-center gap-2 bg-brand-light px-4 py-3 rounded-lg border border-brand/20">
-              <CheckCircle size={16} className="text-brand shrink-0" />
-              <span className="text-[13px] font-medium text-ink">Your enquiry: Mobile App Development</span>
+            <div className="flex items-center gap-2 bg-blue-light px-4 py-3 rounded-lg border border-blue-brand/20">
+              <CheckCircle size={16} className="text-blue-brand shrink-0" />
+              <span className="text-[13px] font-medium text-ink">Service selected: Mobile App Development</span>
             </div>
             <div>
               <label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label>
-              <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+              <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text">
                 <option>Select a budget range</option>
                 <option>$5,000 - $10,000</option>
                 <option>$10,000+</option>
@@ -189,13 +198,9 @@ export default function MobileAppHero() {
             </div>
             <div>
               <label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label>
-              <textarea rows={3} placeholder="A few lines about what you need for Mobile App Development." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand resize-none"></textarea>
+              <textarea rows={3} placeholder="Describe the app you’d like to build." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand resize-none"></textarea>
             </div>
-            <div className="flex items-center justify-between pt-2">
-              <p className="text-[11px] text-slate-text">Your details stay private.</p>
-              <button type="button" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors">Send request</button>
-            </div>
-          </form>
+          </CaptchaForm>
         </div>
 
       </div>

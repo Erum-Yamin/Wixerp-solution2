@@ -2,48 +2,49 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Mail, Phone, CheckCircle, FileText, Code, GraduationCap, Settings, ShoppingCart, Monitor, Layers, ExternalLink, Plus, X, Store } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import CaptchaForm from '../components/forms/CaptchaForm';
 
 // DATA
 const services = [
-  { num: "01", title: "Shopify stores", desc: "Our first choice for most brands: fast to launch, secure and easy to manage." },
-  { num: "02", title: "WooCommerce stores", desc: "Flexible stores on WordPress when you need full control of content and hosting." },
-  { num: "03", title: "Custom ecommerce", desc: "Marketplaces, B2B ordering portals and subscription platforms built to your rules." },
-  { num: "04", title: "Payments and shipping", desc: "Local and international gateways, courier integrations and live shipping rates." },
-  { num: "05", title: "Catalog and data", desc: "Bulk product imports, variants, filters and feeds for Google Shopping and Meta." },
-  { num: "06", title: "Order automation", desc: "WhatsApp, SMS and email order updates, using the same tools our own apps run on." },
+  { num: "01", title: "Shopify online shops", desc: "A quick-to-launch, secure storefront that’s simple to manage for many growing brands." },
+  { num: "02", title: "WordPress stores", desc: "Choose WooCommerce when you want greater say over your content and hosting setup." },
+  { num: "03", title: "Tailored ecommerce", desc: "Create a marketplace, wholesale ordering portal, or subscription store around your requirements." },
+  { num: "04", title: "Checkout and delivery", desc: "Set up regional or global payment options, courier services, and up-to-date delivery rates." },
+  { num: "05", title: "Product catalogues", desc: "Bring products in at scale, organize options and filters, and prepare feeds for Google and Meta." },
+  { num: "06", title: "Automated order messages", desc: "Keep buyers informed by email, SMS, or WhatsApp with tools proven in our own products." },
 ];
 
 const inclusions = [
-  { title: "Clear plan and quote", desc: "Written scope and timeline before work starts.", icon: FileText },
-  { title: "Integrations included", desc: "Connected to the systems you already use.", icon: Code },
-  { title: "Handover and training", desc: "Your team learns how to run and update it.", icon: GraduationCap },
-  { title: "Support after launch", desc: "Fixes, improvements and growth, month after month.", icon: Settings },
+  { title: "A clear project plan", desc: "Confirm the scope, schedule, and price before the build begins.", icon: FileText },
+  { title: "Connected to your tools", desc: "Link your store with the services and systems you already use.", icon: Code },
+  { title: "Guided handover", desc: "We help your team learn how to manage and update the store.", icon: GraduationCap },
+  { title: "Help after go-live", desc: "Keep improving your shop with ongoing fixes and support.", icon: Settings },
 ];
 
 const steps = [
-  { num: "01", title: "Discover", desc: "A short call to understand your goals, users and deadline. You get a written scope and a fixed quote." },
-  { num: "02", title: "Design", desc: "Wireframes and visual designs you review and approve before any code is written." },
-  { num: "03", title: "Build", desc: "Development in short sprints with regular demos, so you always see progress and there are no surprises." },
-  { num: "04", title: "Launch & grow", desc: "Testing, launch, training for your team, then support and improvements every month." },
+  { num: "01", title: "Get aligned", desc: "We learn about your products, customers, and goals, then agree on a clear scope and price." },
+  { num: "02", title: "Plan the store", desc: "Review the page layouts and visual direction with us before development starts." },
+  { num: "03", title: "Build in steps", desc: "See steady progress through short development cycles and regular project demos." },
+  { num: "04", title: "Open for business", desc: "We test and launch your shop, show your team the ropes, and stay available for improvements." },
 ];
 
 const tools = ["Shopify", "WooCommerce", "Laravel", "Next.js", "Stripe", "PayPal", "Google Merchant Center"];
 
 const works = [
-  { name: "EarthlySoul Elements", desc: "Custom Shopify product...", logo: "🌍" },
-  { name: "ZENVY", desc: "WhatsApp order confirmation with...", logo: "Z" },
-  { name: "Snaaplet", desc: "COD confirmation with Textify", logo: "S" },
-  { name: "RONIN", desc: "Automated COD order...", logo: "R" },
-  { name: "K-Linen", desc: "Robo call + WhatsApp...", logo: "K" },
-  { name: "LAAM", desc: "Shopify app & order notifications", logo: "L" },
+  { name: "EarthlySoul Elements", desc: "Custom Shopify product experience", logo: "🌍" },
+  { name: "ZENVY", desc: "WhatsApp order confirmation", logo: "Z" },
+  { name: "Snaaplet", desc: "Cash-on-delivery confirmation with Textify", logo: "S" },
+  { name: "RONIN", desc: "Automated cash-on-delivery orders", logo: "R" },
+  { name: "K-Linen", desc: "Automated calls and WhatsApp", logo: "K" },
+  { name: "LAAM", desc: "Shopify app and order updates", logo: "L" },
   { name: "ALDO", desc: "Systems integration", logo: "A" },
   { name: "Shomi", desc: "Custom apps & integrations", logo: "S" },
   { name: "Zubaidas", desc: "Ecommerce store", logo: "Z" },
 ];
 
 const faqs = [
-  { q: "Shopify or WooCommerce?", a: "Shopify for most brands that want speed and less maintenance. WooCommerce when you need full control or already run WordPress. We explain the trade-offs for your case." },
-  { q: "Can you connect my store to my courier or ERP?", a: "Yes, we integrate with local and international courier services, payment gateways and ERP systems to automate your order flow." },
+  { q: "Which platform makes more sense: Shopify or WooCommerce?", a: "Shopify suits many businesses looking for a simpler, lower-maintenance setup. WooCommerce can work well when you need more control or already use WordPress. We’ll help compare both for your situation." },
+  { q: "Can my shop work with our courier or ERP?", a: "Yes. We can connect your store to payment providers, local or international delivery services, and ERP tools to streamline order handling." },
 ];
 
 export default function EcommerceDevelopment() {
@@ -62,21 +63,21 @@ export default function EcommerceDevelopment() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-8 h-[2px] bg-brand"></div>
+                <div className="w-8 h-[2px] bg-blue-brand"></div>
                 <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Ecommerce Development</span>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
-                Ecommerce website <br className="hidden md:block"/> development: stores <br className="hidden md:block"/> built to sell from day one
+              <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
+                Online stores <br /> built for more sales
               </h1>
               <p className="text-[16px] text-slate-text leading-relaxed mb-8 max-w-lg">
-                From a first online store to a high-volume catalog with thousands of products, we build ecommerce sites that are easy to buy from and easy to run. We pick the platform that fits your business, not the one we prefer.
+                Whether you’re opening your first shop or managing a large product range, we create online stores that make shopping simple and day-to-day management easier. We recommend the platform that fits your business.
               </p>
               <div className="flex flex-wrap gap-3 mb-8">
-                <Link to="#consultation-form" className="bg-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-brand-hover transition-colors">
-                  Get a free consultation <ArrowRight size={16} />
+                <Link to="#consultation-form" className="bg-blue-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-blue-hover transition-colors">
+                  Talk about your store <ArrowRight size={16} />
                 </Link>
                 <Link to="#" className="bg-white border border-line text-ink px-6 py-3 rounded-full font-semibold hover:bg-mist transition-colors">
-                  See our work
+                  Explore our projects
                 </Link>
               </div>
             </div>
@@ -87,7 +88,7 @@ export default function EcommerceDevelopment() {
                 
                 {/* Floating Badge 1 */}
                 <div className="absolute -top-3 left-6 bg-white border border-line rounded-full px-3 py-1.5 flex items-center gap-1.5 shadow-sm z-10">
-                  <Store size={12} className="text-brand" />
+                  <Store size={12} className="text-blue-brand" />
                   <span className="text-[11px] font-semibold text-ink">Payments and shipping</span>
                 </div>
 
@@ -115,7 +116,7 @@ export default function EcommerceDevelopment() {
                         <p className="text-[11px] font-bold text-ink">Linen shirt</p>
                         <div className="flex justify-between items-center mt-1">
                           <span className="text-[10px] text-slate-text">$48</span>
-                          <span className="text-[9px] bg-brand text-white px-1.5 py-0.5 rounded font-bold">x2</span>
+                          <span className="text-[9px] bg-blue-brand text-white px-1.5 py-0.5 rounded font-bold">x2</span>
                         </div>
                       </div>
                     </div>
@@ -126,7 +127,7 @@ export default function EcommerceDevelopment() {
                         <p className="text-[11px] font-bold text-ink">Canvas tote</p>
                         <div className="flex justify-between items-center mt-1">
                           <span className="text-[10px] text-slate-text">$32</span>
-                          <span className="text-[9px] bg-brand text-white px-1.5 py-0.5 rounded font-bold">x1</span>
+                          <span className="text-[9px] bg-blue-brand text-white px-1.5 py-0.5 rounded font-bold">x1</span>
                         </div>
                       </div>
                     </div>
@@ -163,7 +164,7 @@ export default function EcommerceDevelopment() {
                         <div className="flex-1 bg-[#f8fafc] border border-line rounded text-[9px] font-medium text-center py-1.5">Card</div>
                         <div className="flex-1 bg-[#f8fafc] border border-line rounded text-[9px] font-medium text-center py-1.5">Wallet</div>
                       </div>
-                      <button className="w-full bg-brand text-white text-[10px] py-2 rounded-md font-bold">Place order</button>
+                      <button className="w-full bg-blue-brand text-white text-[10px] py-2 rounded-md font-bold">Place order</button>
                     </div>
                   </div>
 
@@ -182,28 +183,35 @@ export default function EcommerceDevelopment() {
           {/* Consultation Form */}
           <div id="consultation-form" className="bg-white rounded-3xl border border-line p-6 md:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 shadow-sm mt-16">
             <div>
-              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Free Consultation</span></div>
-              <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">Get a free consultation for ecommerce development</h2>
-              <p className="text-slate-text leading-relaxed mb-8">Tell us a little about your project. We will get back to you with questions, a timeline and a free quote.</p>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Let’s plan your store</span></div>
+              <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">Tell us what you want to sell online</h2>
+              <p className="text-slate-text leading-relaxed mb-8">Share a few details and we’ll get in touch to understand your goals, discuss timing, and prepare a free estimate.</p>
               <div className="space-y-3 text-sm text-slate-text">
-                <p className="flex items-center gap-2"><Mail size={16} className="text-brand"/> info@h3techs.com</p>
-                <p className="flex items-center gap-2"><Phone size={16} className="text-brand"/> +1 (346) 771-4288 (US)</p>
+                <p className="flex items-center gap-2"><Mail size={16} className="text-blue-brand"/> info@h3techs.com</p>
+                <p className="flex items-center gap-2"><Phone size={16} className="text-blue-brand"/> +1 (346) 771-4288 (US)</p>
               </div>
             </div>
-            <form className="space-y-4">
+            <CaptchaForm
+              className="space-y-4"
+              renderSubmit={(isVerifying) => (
+                <div className="flex items-center justify-between pt-2">
+                  <p className="text-[11px] text-slate-text">We’ll keep your information confidential.</p>
+                  <button type="submit" disabled={isVerifying} className="bg-blue-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-hover transition-colors disabled:opacity-60">Send your enquiry</button>
+                </div>
+              )}
+            >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><label className="text-[12px] font-semibold text-ink block mb-1">Full name</label><input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
-                <div><label className="text-[12px] font-semibold text-ink block mb-1">Work email</label><input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
+                <div><label className="text-[12px] font-semibold text-ink block mb-1">Full name</label><input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
+                <div><label className="text-[12px] font-semibold text-ink block mb-1">Work email</label><input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div><label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label><input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
-                <div><label className="text-[12px] font-semibold text-ink block mb-1">Country</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text"><option>Select your country</option><option>United States</option><option>Pakistan</option></select></div>
+                <div><label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label><input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
+                <div><label className="text-[12px] font-semibold text-ink block mb-1">Country</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text"><option>Select your country</option><option>United States</option><option>Pakistan</option></select></div>
               </div>
-              <div className="flex items-center gap-2 bg-brand-light px-4 py-3 rounded-lg border border-brand/20"><CheckCircle size={16} className="text-brand shrink-0" /><span className="text-[13px] font-medium text-ink">Your enquiry: Ecommerce Development</span></div>
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text"><option>Select a budget range</option><option>$5,000 - $10,000</option><option>$10,000+</option></select></div>
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label><textarea rows={3} placeholder="A few lines about what you need for Ecommerce Development." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand resize-none"></textarea></div>
-              <div className="flex items-center justify-between pt-2"><p className="text-[11px] text-slate-text">Your details stay private.</p><button type="button" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors">Send request</button></div>
-            </form>
+              <div className="flex items-center gap-2 bg-blue-light px-4 py-3 rounded-lg border border-blue-brand/20"><CheckCircle size={16} className="text-blue-brand shrink-0" /><span className="text-[13px] font-medium text-ink">Service selected: Ecommerce Development</span></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text"><option>Select a budget range</option><option>$5,000 - $10,000</option><option>$10,000+</option></select></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label><textarea rows={3} placeholder="Tell us about the online store you want to create." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand resize-none"></textarea></div>
+            </CaptchaForm>
           </div>
         </div>
       </section>
@@ -211,12 +219,12 @@ export default function EcommerceDevelopment() {
       {/* 2. WHAT WE OFFER */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">What we offer</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Ecommerce Development services</h2>
+          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Ways we can help</span></div>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">Ecommerce built around <span className="text-blue-brand">your goals</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {services.map((item, i) => (
               <div key={i} className="border border-line rounded-2xl p-6 hover:shadow-md transition-shadow bg-white">
-                <span className="text-brand text-[13px] font-bold block mb-3">{item.num}</span>
+                <span className="text-blue-brand text-[13px] font-bold block mb-3">{item.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{item.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{item.desc}</p>
               </div>
@@ -228,13 +236,13 @@ export default function EcommerceDevelopment() {
       {/* 3. EVERY PROJECT INCLUDES */}
       <section className="py-16 bg-[#f8fafc]">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="bg-[#eaf6fc] rounded-3xl p-8 md:p-12 border border-[#1c9ad4]/20">
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Every project includes</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">More than code: a working solution</h2>
+          <div className="bg-blue-light rounded-3xl p-8 md:p-12 border border-blue-brand/20">
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Included with every store</span></div>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-8">Support for a smooth <span className="text-blue-brand">launch and beyond</span></h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {inclusions.map((item, i) => (
                 <div key={i} className="bg-white rounded-2xl p-5 border border-line shadow-sm">
-                  <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-3"><item.icon size={20} className="text-brand" /></div>
+                  <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center mb-3"><item.icon size={20} className="text-blue-brand" /></div>
                   <h4 className="text-[14px] font-bold text-ink mb-1.5">{item.title}</h4>
                   <p className="text-[12px] text-slate-text leading-relaxed">{item.desc}</p>
                 </div>
@@ -247,19 +255,19 @@ export default function EcommerceDevelopment() {
       {/* 4. HOW WE WORK & TOOLS */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">How we work</span></div>
-          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">From first call to launch</h2>
+          <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Our approach</span></div>
+          <h2 className="text-3xl md:text-4xl font-semibold text-ink mb-10">From the first chat <span className="text-blue-brand">to opening day</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             {steps.map((step, i) => (
               <div key={i} className="bg-[#f8fafc] border border-line rounded-2xl p-6 shadow-sm">
-                <span className="text-brand text-[13px] font-bold block mb-3">{step.num}</span>
+                <span className="text-blue-brand text-[13px] font-bold block mb-3">{step.num}</span>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{step.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed">{step.desc}</p>
               </div>
             ))}
           </div>
           <div>
-            <h4 className="text-[13px] font-bold text-ink mb-3">Tools and technology</h4>
+            <h4 className="text-[13px] font-bold text-ink mb-3">Platforms and tools</h4>
             <div className="flex flex-wrap gap-2">
               {tools.map((tool, i) => (<span key={i} className="bg-white border border-line px-4 py-1.5 rounded-full text-[12px] font-medium text-ink shadow-sm">{tool}</span>))}
             </div>
@@ -272,10 +280,10 @@ export default function EcommerceDevelopment() {
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Recent Work</span></div>
-              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Projects we've delivered</h2>
+              <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Selected projects</span></div>
+              <h2 className="text-3xl md:text-4xl font-semibold text-ink">Stores and systems we’ve <span className="text-blue-brand">helped shape</span></h2>
             </div>
-            <Link to="#" className="bg-white border border-line px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-mist transition-colors flex items-center gap-2 w-fit">All case studies <ArrowRight size={16} /></Link>
+            <Link to="#" className="bg-white border border-line px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-mist transition-colors flex items-center gap-2 w-fit">Explore more work <ArrowRight size={16} /></Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {works.map((item, i) => (
@@ -284,7 +292,7 @@ export default function EcommerceDevelopment() {
                   <div className="w-10 h-10 rounded-full bg-mist flex items-center justify-center font-bold text-slate-text shrink-0 border border-line">{item.logo}</div>
                   <h4 className="text-[14px] font-bold text-ink">{item.name}</h4>
                 </div>
-                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
+                <div className="flex justify-between items-end"><p className="text-[12px] text-slate-text leading-snug">{item.desc}</p><ExternalLink size={14} className="text-blue-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" /></div>
               </div>
             ))}
           </div>
@@ -295,8 +303,8 @@ export default function EcommerceDevelopment() {
       <section className="py-16 bg-[#f8fafc] border-t border-line">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 mb-12">
           <div className="lg:col-span-5">
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">FAQ</span></div>
-            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">Ecommerce Development: common questions</h2>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">A little more information</span></div>
+            <h2 className="text-3xl md:text-4xl font-semibold text-ink leading-tight">Questions about starting <span className="text-blue-brand">an online store</span></h2>
           </div>
           <div className="lg:col-span-7 space-y-4">
             {faqs.map((faq, i) => (
@@ -312,17 +320,17 @@ export default function EcommerceDevelopment() {
         </div>
         
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h3 className="text-[15px] font-bold text-ink mb-4">Related services</h3>
+          <h3 className="text-[15px] font-bold text-ink mb-4">Other services you may need</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { title: "Shopify Development", desc: "New stores, redesigns, migrations and...", icon: ShoppingCart },
-              { title: "Custom Website Design", desc: "Fast, SEO-ready business websites...", icon: Monitor },
-              { title: "Web App Development", desc: "SaaS products, portals and dashboard...", icon: Layers },
+              { title: "Shopify Development", desc: "Launch or refresh a Shopify storefront.", icon: ShoppingCart },
+              { title: "Custom Website Design", desc: "Fast websites designed to help people find you.", icon: Monitor },
+              { title: "Web App Development", desc: "Portals, subscription tools, and dashboards.", icon: Layers },
             ].map((item, i) => (
-              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-brand transition-colors bg-white group">
-                <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-brand" /></div>
-                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-brand">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
-                <ArrowRight size={16} className="text-slate-text group-hover:text-brand shrink-0" />
+              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-blue-brand transition-colors bg-white group">
+                <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center shrink-0"><item.icon size={18} className="text-blue-brand" /></div>
+                <div className="min-w-0 flex-1"><h4 className="text-[14px] font-bold text-ink group-hover:text-blue-brand">{item.title}</h4><p className="text-[12px] text-slate-text truncate">{item.desc}</p></div>
+                <ArrowRight size={16} className="text-slate-text group-hover:text-blue-brand shrink-0" />
               </Link>
             ))}
           </div>

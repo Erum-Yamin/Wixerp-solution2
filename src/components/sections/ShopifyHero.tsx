@@ -17,7 +17,6 @@ export default function ShopifyHero() {
           
           {/* Left Text */}
           <div>
-            {/* Shopify Badge */}
             <div className="inline-flex items-center gap-2 bg-white border border-line px-3 py-1.5 rounded-lg mb-6 shadow-sm">
               <div className="w-6 h-6 bg-ink rounded flex items-center justify-center text-white font-bold text-xs">S</div>
               <div className="flex flex-col leading-tight">
@@ -27,12 +26,12 @@ export default function ShopifyHero() {
             </div>
 
             <h1 className="text-4xl md:text-5xl font-semibold text-ink leading-[1.1] tracking-tight mb-5">
-              Shopify agency:<br/>
-              your store <span className="text-brand">built and grown</span> by one team
+              Your Shopify store, <br/>
+              <span className="text-blue-brand">built and grown</span> by one team.
             </h1>
             
             <p className="text-[16px] text-slate-text leading-relaxed mb-7 max-w-lg">
-              New stores, migrations, themes, custom apps and monthly care. We also make 25+ apps of our own for the Shopify App Store, so we know the platform inside out.
+              Whether it's a brand new store, a migration, or a redesign — we handle everything from themes and custom apps to monthly care. Plus, we've published 25+ apps on the Shopify App Store ourselves, so we know the platform inside out.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-8">
@@ -64,7 +63,6 @@ export default function ShopifyHero() {
           {/* Right Side Mockup (Apps Box) */}
           <div className="relative hidden lg:block">
              <div className="w-full bg-white border border-line rounded-3xl shadow-xl p-6 relative">
-                {/* Top Badge */}
                 <div className="absolute -top-3 left-6 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1 shadow-sm">
                    <CheckCircle size={14} className="text-green-500" />
                    <span className="text-[11px] font-semibold text-ink">4 Built for Shopify apps</span>
@@ -75,9 +73,8 @@ export default function ShopifyHero() {
                   <span className="flex items-center gap-1 text-xs font-bold text-ink"><Star size={12} className="fill-yellow-400 text-yellow-400"/> 4.9</span>
                 </div>
                 
-                <h3 className="text-xl font-bold text-ink mb-5">Apps by wixerp Technologies</h3>
+                <h3 className="text-xl font-bold text-ink mb-5">Apps by Wixerp Technologies</h3>
 
-                {/* App Grid (Icons ke saath) */}
                 <div className="grid grid-cols-4 gap-3 mb-6">
                   {[
                     { name: 'WhatsApp', bg: 'bg-green-500', icon: '💬' },

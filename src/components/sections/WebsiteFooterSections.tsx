@@ -55,7 +55,7 @@ export default function WebsiteFooterSections() {
                 </div>
                 <div className="flex justify-between items-end">
                   <p className="text-[12px] text-slate-text leading-snug">{item.desc}</p>
-                  <ExternalLink size={14} className="text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                  <ExternalLink size={14} className="text-blue-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                 </div>
               </div>
             ))}
@@ -95,15 +95,15 @@ export default function WebsiteFooterSections() {
           <h3 className="text-[15px] font-bold text-ink mb-4">Related services</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {related.map((item, i) => (
-              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-brand transition-colors bg-white group">
-                <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center shrink-0">
-                  <item.icon size={18} className="text-brand" />
+              <Link key={i} to="#" className="border border-line rounded-2xl p-4 flex items-center gap-3 hover:border-blue-brand transition-colors bg-white group">
+                <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center shrink-0">
+                  <item.icon size={18} className="text-blue-brand" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-[14px] font-bold text-ink group-hover:text-brand">{item.title}</h4>
+                  <h4 className="text-[14px] font-bold text-ink group-hover:text-blue-brand">{item.title}</h4>
                   <p className="text-[12px] text-slate-text truncate">{item.desc}</p>
                 </div>
-                <ArrowRight size={16} className="text-slate-text group-hover:text-brand shrink-0" />
+                <ArrowRight size={16} className="text-slate-text group-hover:text-blue-brand shrink-0" />
               </Link>
             ))}
           </div>

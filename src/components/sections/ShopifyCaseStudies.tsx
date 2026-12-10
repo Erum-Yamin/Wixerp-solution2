@@ -41,7 +41,7 @@ export default function ShopifyCaseStudies() {
               </div>
               <div className="flex justify-between items-end">
                 <p className="text-[12px] text-slate-text leading-snug">{item.desc}</p>
-                <ExternalLink size={14} className="text-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                <ExternalLink size={14} className="text-blue-brand opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
               </div>
             </div>
           ))}

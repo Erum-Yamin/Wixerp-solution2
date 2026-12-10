@@ -1,5 +1,6 @@
 import { ArrowRight, Search, Mail, Phone, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CaptchaForm from '../forms/CaptchaForm';
 
 export default function WebAppHero() {
   return (
@@ -12,21 +13,21 @@ export default function WebAppHero() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-[2px] bg-brand"></div>
+              <div className="w-8 h-[2px] bg-blue-brand"></div>
               <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Web App Development</span>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
-              Custom software <br className="hidden md:block"/> development: web apps <br className="hidden md:block"/> and SaaS, built to scale
+            <h1 className="text-3xl md:text-5xl lg:text-[3.5rem] font-semibold text-ink leading-[1.1] mb-5 tracking-tight">
+              Web apps &amp; SaaS <br /> built to grow with you
             </h1>
             <p className="text-[16px] text-slate-text leading-relaxed mb-8 max-w-lg">
-              We build web applications that run real businesses: SaaS platforms, customer portals, booking systems, dashboards and internal tools. Our own products, Textify and Cloud Call, run on the same stack in production every day.
+              From subscription platforms and customer portals to booking tools, dashboards, and team apps, we create software that helps businesses run smoothly. Textify and Cloud Call are two of our own products, built and used in the real world.
             </p>
             <div className="flex flex-wrap gap-3 mb-8">
-              <Link to="#consultation-form" className="bg-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-brand-hover transition-colors">
-                Get a free consultation <ArrowRight size={16} />
+              <Link to="#consultation-form" className="bg-blue-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-blue-hover transition-colors">
+                Talk through your project <ArrowRight size={16} />
               </Link>
               <Link to="#" className="bg-white border border-line text-ink px-6 py-3 rounded-full font-semibold hover:bg-mist transition-colors">
-                See our work
+                Explore our projects
               </Link>
             </div>
           </div>
@@ -34,7 +35,7 @@ export default function WebAppHero() {
           {/* Right Mockup */}
           <div className="relative hidden lg:block">
             <div className="bg-white border border-line rounded-2xl shadow-xl p-4 relative">
-              <div className="absolute -top-3 left-6 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm"><Search size={12} className="text-brand" /><span className="text-[11px] font-semibold text-ink">Roles and permissions</span></div>
+              <div className="absolute -top-3 left-6 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm"><Search size={12} className="text-blue-brand" /><span className="text-[11px] font-semibold text-ink">Roles and permissions</span></div>
               <div className="flex gap-1.5 mb-4"><div className="w-2.5 h-2.5 rounded-full bg-red-400"/><div className="w-2.5 h-2.5 rounded-full bg-yellow-400"/><div className="w-2.5 h-2.5 rounded-full bg-green-400"/></div>
               <div className="border border-line rounded-lg p-4 bg-[#f8fafc]">
                 <div className="flex justify-between items-center mb-4"><div className="text-[10px] font-bold text-slate-text">app.yourproduct.com</div></div>
@@ -45,7 +46,7 @@ export default function WebAppHero() {
                 </div>
                 <div className="bg-white rounded-lg p-3 border border-line mb-4 h-24 flex items-end gap-1">
                   {[30, 40, 50, 45, 60, 70, 80, 75, 90].map((h, i) => (
-                    <div key={i} className="w-full bg-brand rounded-t-sm" style={{ height: `${h}%` }}></div>
+                    <div key={i} className="w-full bg-blue-brand rounded-t-sm" style={{ height: `${h}%` }}></div>
                   ))}
                 </div>
                 <div className="space-y-2">
@@ -61,28 +62,35 @@ export default function WebAppHero() {
         {/* 2. CONSULTATION FORM (Screenshot 2) */}
         <div id="consultation-form" className="bg-[#f8fafc] rounded-3xl border border-line p-8 md:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
           <div>
-            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Free Consultation</span></div>
-            <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">Get a free consultation for web app development</h2>
-            <p className="text-slate-text leading-relaxed mb-8">Tell us a little about your project. We will get back to you with questions, a timeline and a free quote.</p>
+            <div className="flex items-center gap-3 mb-4"><div className="w-8 h-[2px] bg-blue-brand"></div><span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Let’s discuss your idea</span></div>
+            <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">Let’s plan the right web app for your business</h2>
+            <p className="text-slate-text leading-relaxed mb-8">Share what you have in mind. We’ll follow up to learn more, outline a possible timeline, and prepare a no-cost estimate.</p>
             <div className="space-y-3 text-sm text-slate-text">
-              <p className="flex items-center gap-2"><Mail size={16} className="text-brand"/> info@h3techs.com</p>
-              <p className="flex items-center gap-2"><Phone size={16} className="text-brand"/> +1 (346) 771-4288 (US)</p>
+              <p className="flex items-center gap-2"><Mail size={16} className="text-blue-brand"/> info@h3techs.com</p>
+              <p className="flex items-center gap-2"><Phone size={16} className="text-blue-brand"/> +1 (346) 771-4288 (US)</p>
             </div>
           </div>
-          <form className="space-y-4 bg-white p-6 rounded-2xl border border-line shadow-sm">
+          <CaptchaForm
+            className="space-y-4 bg-white p-6 rounded-2xl border border-line shadow-sm"
+            renderSubmit={(isVerifying) => (
+              <div className="flex items-center justify-between pt-2">
+                <p className="text-[11px] text-slate-text">We’ll keep your information confidential.</p>
+                <button type="submit" disabled={isVerifying} className="bg-blue-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-blue-hover transition-colors disabled:opacity-60">Send your enquiry</button>
+              </div>
+            )}
+          >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Full name</label><input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Work email</label><input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Full name</label><input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Work email</label><input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label><input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" /></div>
-              <div><label className="text-[12px] font-semibold text-ink block mb-1">Country</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text"><option>Select your country</option><option>United States</option><option>Pakistan</option></select></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label><input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" /></div>
+              <div><label className="text-[12px] font-semibold text-ink block mb-1">Country</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text"><option>Select your country</option><option>United States</option><option>Pakistan</option></select></div>
             </div>
-            <div className="flex items-center gap-2 bg-brand-light px-4 py-3 rounded-lg border border-brand/20"><CheckCircle size={16} className="text-brand shrink-0" /><span className="text-[13px] font-medium text-ink">Your enquiry: Web App Development</span></div>
-            <div><label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text"><option>Select a budget range</option><option>$5,000 - $10,000</option><option>$10,000+</option></select></div>
-            <div><label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label><textarea rows={3} placeholder="A few lines about what you need for Web App Development." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand resize-none"></textarea></div>
-            <div className="flex items-center justify-between pt-2"><p className="text-[11px] text-slate-text">Your details stay private.</p><button type="button" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors">Send request</button></div>
-          </form>
+            <div className="flex items-center gap-2 bg-blue-light px-4 py-3 rounded-lg border border-blue-brand/20"><CheckCircle size={16} className="text-blue-brand shrink-0" /><span className="text-[13px] font-medium text-ink">Service selected: Web App Development</span></div>
+            <div><label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label><select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text"><option>Select a budget range</option><option>$5,000 - $10,000</option><option>$10,000+</option></select></div>
+            <div><label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label><textarea rows={3} placeholder="Describe the web app you have in mind." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand resize-none"></textarea></div>
+          </CaptchaForm>
         </div>
       </div>
     </section>

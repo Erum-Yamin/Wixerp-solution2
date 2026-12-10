@@ -1,5 +1,6 @@
 import { ArrowRight, Search, Mail, Phone, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import CaptchaForm from '../forms/CaptchaForm';
 
 export default function WebsiteDesignHero() {
   return (
@@ -16,10 +17,10 @@ export default function WebsiteDesignHero() {
               <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Custom Website Design</span>
             </div>
             <h1 className="text-4xl md:text-5xl lg:text-[3.2rem] font-semibold text-ink leading-[1.1] mb-5">
-              Web design agency for custom websites that bring enquiries
+              Websites that <span className="text-blue-brand">bring you real enquiries</span>, not just visitors.
             </h1>
             <p className="text-[16px] text-slate-text leading-relaxed mb-8 max-w-lg">
-              We design and build business websites that load fast, rank in search and make it easy for visitors to contact you. Every site is designed for your customers first, then built on the platform that suits your team.
+              We design and build business websites that load fast, rank well in search, and make it easy for people to get in touch. Every site is built around your customers first — then we choose the platform that fits your team.
             </p>
             <div className="flex gap-3">
               <Link to="#consultation-form" className="bg-brand text-white px-6 py-3 rounded-full font-semibold flex items-center gap-2 hover:bg-brand-hover transition-colors">
@@ -31,7 +32,7 @@ export default function WebsiteDesignHero() {
             </div>
           </div>
 
-          {/* Right Mockup (Placeholder) */}
+          {/* Right Mockup */}
           <div className="relative hidden lg:block max-w-[390px] w-full mx-auto">
             <div className="absolute -top-4 left-5 z-10 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
               <Search size={12} className="text-brand" />
@@ -63,7 +64,7 @@ export default function WebsiteDesignHero() {
                     </div>
                     <div className="mt-3 inline-flex rounded-full bg-brand px-2.5 py-1 text-[8px] font-semibold text-white">Get a quote <ArrowRight size={9} className="ml-1" /></div>
                   </div>
-                  <div className="h-20 rounded-xl bg-gradient-to-br from-brand to-[#1684b8] p-2 flex items-end gap-1.5">
+                  <div className="h-20 rounded-xl bg-gradient-to-br from-brand to-[#0056b3] p-2 flex items-end gap-1.5">
                     <div className="w-1/3 h-8 rounded-t bg-white/40" />
                     <div className="w-1/3 h-12 rounded-t bg-white/55" />
                     <div className="w-1/3 h-10 rounded-t bg-white/35" />
@@ -72,8 +73,8 @@ export default function WebsiteDesignHero() {
                 <div className="grid grid-cols-3 gap-2 mt-3">
                   {['Consulting', 'Projects', 'About us'].map((label, i) => (
                     <div key={label} className="rounded-xl bg-white border border-line p-2">
-                      <div className="w-5 h-5 rounded-full bg-brand-light flex items-center justify-center mb-2">
-                        {i === 0 ? <Search size={10} className="text-brand" /> : <CheckCircle size={10} className="text-brand" />}
+                      <div className="w-5 h-5 rounded-full bg-blue-light flex items-center justify-center mb-2">
+                        {i === 0 ? <Search size={10} className="text-blue-brand" /> : <CheckCircle size={10} className="text-blue-brand" />}
                       </div>
                       <p className="text-[8px] font-semibold text-ink">{label}</p>
                       <div className="w-full h-1 rounded-full bg-line mt-1.5" />
@@ -82,7 +83,7 @@ export default function WebsiteDesignHero() {
                 </div>
               </div>
               <div className="absolute -bottom-3 right-4 rounded-full bg-white border border-line px-3 py-2 shadow-lg flex items-center gap-2">
-                <div className="w-5 h-5 rounded-full bg-brand-light flex items-center justify-center"><Mail size={10} className="text-brand" /></div>
+                <div className="w-5 h-5 rounded-full bg-blue-light flex items-center justify-center"><Mail size={10} className="text-blue-brand" /></div>
                 <div>
                   <p className="text-[8px] font-semibold text-ink">New enquiry received</p>
                   <p className="text-[7px] text-slate-text">From your contact page just now</p>
@@ -101,45 +102,53 @@ export default function WebsiteDesignHero() {
               <span className="text-[12px] font-bold tracking-widest text-slate-text uppercase">Free Consultation</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-ink leading-tight mb-4">Get a free consultation for custom website design</h2>
-            <p className="text-slate-text leading-relaxed mb-8">Tell us a little about your project. We will get back to you with questions, a timeline and a free quote.</p>
+            <p className="text-slate-text leading-relaxed mb-8">Tell us a little about your project. We'll get back to you with questions, a timeline, and a free quote.</p>
             <div className="space-y-3 text-sm">
-              <p className="flex items-center gap-2 text-slate-text"><Mail size={16} className="text-brand"/> info@h3techs.com</p>
+              <p className="flex items-center gap-2 text-slate-text"><Mail size={16} className="text-brand"/> info@wixerp.com</p>
               <p className="flex items-center gap-2 text-slate-text"><Phone size={16} className="text-brand"/> +1 (346) 771-4288 (US)</p>
             </div>
           </div>
           
-          <form className="space-y-4 bg-white p-6 rounded-2xl border border-line shadow-sm">
+          <CaptchaForm
+            className="space-y-4 bg-white p-6 rounded-2xl border border-line shadow-sm"
+            renderSubmit={(isVerifying) => (
+              <div className="flex items-center justify-between pt-2">
+                <p className="text-[11px] text-slate-text">Your details stay private.</p>
+                <button type="submit" disabled={isVerifying} className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors disabled:opacity-60">Send request</button>
+              </div>
+            )}
+          >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Full name</label>
-                <input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="text" placeholder="Jane Smith" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Work email</label>
-                <input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="email" placeholder="jane@company.com" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Phone or WhatsApp</label>
-                <input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+                <input type="text" placeholder="+1 555 123 4567" className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand" />
               </div>
               <div>
                 <label className="text-[12px] font-semibold text-ink block mb-1">Country</label>
-                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+                <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text">
                   <option>Select your country</option>
                   <option>United States</option>
                   <option>Pakistan</option>
                 </select>
               </div>
             </div>
-            <div className="flex items-center gap-2 bg-brand-light px-4 py-3 rounded-lg border border-brand/20">
-              <CheckCircle size={16} className="text-brand shrink-0" />
+            <div className="flex items-center gap-2 bg-blue-light px-4 py-3 rounded-lg border border-blue-brand/20">
+              <CheckCircle size={16} className="text-blue-brand shrink-0" />
               <span className="text-[13px] font-medium text-ink">Your enquiry: Custom Website Design</span>
             </div>
             <div>
               <label className="text-[12px] font-semibold text-ink block mb-1">Budget (optional)</label>
-              <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand bg-white text-slate-text">
+              <select className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand bg-white text-slate-text">
                 <option>Select a budget range</option>
                 <option>$1,000 - $5,000</option>
                 <option>$5,000+</option>
@@ -147,13 +156,9 @@ export default function WebsiteDesignHero() {
             </div>
             <div>
               <label className="text-[12px] font-semibold text-ink block mb-1">Tell us what you need</label>
-              <textarea rows={3} placeholder="A few lines about what you need for Custom Website Design." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand resize-none"></textarea>
+              <textarea rows={3} placeholder="A few lines about what you need for Custom Website Design." className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-blue-brand resize-none"></textarea>
             </div>
-            <div className="flex items-center justify-between pt-2">
-              <p className="text-[11px] text-slate-text">Your details stay private.</p>
-              <button type="button" className="bg-brand text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-hover transition-colors">Send request</button>
-            </div>
-          </form>
+          </CaptchaForm>
         </div>
       </div>
     </section>

@@ -5,14 +5,22 @@
   /* Font */
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Logo Colors */
+  /* Logo Colors (Green) */
   --color-brand: #00a651;        /* Logo Green */
   --color-brand-hover: #008f45;  /* Darker Green */
-  --color-brand-light: #e6f7ee;  /* Light Green */
+  --color-brand-light: #e6f7ee;  /* Light Green Background */
 
-  --color-blue-brand: #1c9ad4;   /* Light Blue (Logo jaisa) */
-  --color-blue-hover: #1582b5;   /* Darker Blue for hover */
-  --color-blue-light: #eaf6fc;   /* Very Light Blue */
+  /* Logo Colors (Blue) */
+  --color-blue-brand: #0056b3;        /* Logo ka Royal Blue */
+  --color-blue-brand-light: #00b4d8;  /* Logo ka Bright Cyan Blue */
+  --color-blue-hover: #004494;        /* Darker Blue for hover */
+  --color-blue-light: #e6f0fa;     
+  
+    /* Logo Colors (Blue) */
+  --color-blue-brand: #0056b3;        /* Logo ka Royal Blue (wi wala) */
+  --color-blue-brand-light: #00a8e8;  /* Logo ka Bright Blue (cloud wala) */
+  --color-blue-hover: #004494;        /* Darker Blue for hover */
+  --color-blue-light: #e6f0fa;        /* Very Light Blue Background */
 
   /* Text Colors */
   --color-ink: #0b1324;

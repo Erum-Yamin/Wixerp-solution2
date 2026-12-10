@@ -5,7 +5,7 @@ export default function ShopifyPlus() {
   return (
     <section className="py-12 md:py-16 bg-[#f8fafc]">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
-        <div className="bg-[#eaf6fc] rounded-3xl p-6 md:p-10 border border-[#1c9ad4]/20 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
+        <div className="bg-[#eaf6fc] rounded-3xl p-6 md:p-10 border border-blue-brand/20 flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
           
           {/* Left Text Area */}
           <div className="flex-1 w-full">
@@ -16,10 +16,9 @@ export default function ShopifyPlus() {
               Built for brands <br className="hidden sm:block" /> on Shopify Plus
             </h2>
             <p className="text-[15px] text-slate-text leading-relaxed mb-6 max-w-lg">
-              Many of the brands we work with run on Shopify Plus. We build the parts only Plus stores can use, and look after Plus stores for the long run.
+              Many of the brands we work with run on Shopify Plus. We build the parts only Plus stores can use — and look after them for the long run.
             </p>
 
-            {/* Grid Features */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-8">
               {['Checkout extensibility', 'Shopify Functions', 'Shopify Flow', 'B2B and wholesale', 'Markets and expansion', 'ERP integrations'].map((item, i) => (
                 <div key={i} className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-xl border border-line text-[13px] font-medium text-ink shadow-sm">
@@ -40,7 +39,6 @@ export default function ShopifyPlus() {
 
           {/* Right Mockup Area (Checkout Window) */}
           <div className="flex-1 w-full max-w-[550px] relative">
-            {/* Top Floating Badge */}
             <div className="absolute -top-3 left-6 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm z-10">
                <div className="w-4 h-4 bg-brand rounded-sm flex items-center justify-center">
                  <span className="text-[10px] text-white font-bold">S</span>
@@ -48,9 +46,7 @@ export default function ShopifyPlus() {
                <span className="text-[11px] font-semibold text-ink">Shopify Function: 10% B2B discount</span>
             </div>
 
-            {/* Mockup Container */}
             <div className="bg-white border border-line rounded-2xl shadow-lg p-4 md:p-6">
-              {/* Mockup Header */}
               <div className="flex items-center justify-between border-b border-line pb-3 mb-4">
                 <div className="flex gap-1.5">
                   <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
@@ -59,13 +55,11 @@ export default function ShopifyPlus() {
                 </div>
                 <div className="text-[11px] text-slate-text flex items-center gap-1">
                   <span className="font-semibold text-ink">checkout.yourbrand.com</span>
-                  <span className="bg-brand-light text-brand px-1.5 rounded text-[9px] font-bold">Shopify Plus</span>
+                  <span className="bg-blue-light text-blue-brand px-1.5 rounded text-[9px] font-bold">Shopify Plus</span>
                 </div>
               </div>
 
-              {/* Mockup Body (Checkout Fields) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {/* Left Fields */}
                 <div>
                   <p className="text-[10px] font-bold text-slate-text uppercase tracking-widest mb-2">Delivery</p>
                   <div className="space-y-2">
@@ -79,7 +73,6 @@ export default function ShopifyPlus() {
                   <button className="w-full bg-brand text-white text-[12px] font-bold py-2.5 rounded-md mt-4">Pay now</button>
                 </div>
 
-                {/* Right Fields */}
                 <div className="bg-[#f8fafc] rounded-xl p-3 border border-line">
                   <p className="text-[10px] font-bold text-slate-text uppercase tracking-widest mb-2">Order Summary</p>
                   <div className="space-y-1.5 text-[11px] text-slate-text">
@@ -101,7 +94,6 @@ export default function ShopifyPlus() {
               </div>
             </div>
 
-            {/* Bottom Floating Badge */}
             <div className="absolute -bottom-3 right-6 bg-white border border-line rounded-full px-3 py-1 flex items-center gap-1.5 shadow-sm">
                <ShoppingBag size={12} className="text-brand" />
                <span className="text-[11px] font-semibold text-ink">Flow: order tagged and synced to ERP</span>

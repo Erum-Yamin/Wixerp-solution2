@@ -2,9 +2,9 @@ import { ArrowRight, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const reviews = [
-  { text: '"Working with H3 Technologies was a great experience from start to finish. They took the time to understand exactly what I needed, communicated clearly throughout, and delivered a polished, professional result that exceeded my expectations."', author: "EarthlySoul Elements", location: "United States" },
-  { text: '"This has been a great experience...The communication has been excellent. I love every aspect of the work that has been done to my site. I will be using them again."', author: "Fusion Gourmet LLC", location: "United States" },
-  { text: '"They have great services with KYC and Robocall confirmation on top of the list. It has greatly helped in our order confirmation which used to be a hassle before but with H3, it\'s been quite smooth."', author: "ALDO", location: "Pakistan" },
+  { text: '"Working with Wixerp was a great experience from start to finish. They took the time to understand exactly what I needed, communicated clearly throughout, and delivered a polished, professional result that exceeded my expectations."', author: "EarthlySoul Elements", location: "United States" },
+  { text: '"This has been a great experience... The communication has been excellent. I love every aspect of the work that has been done to my site. I will be using them again."', author: "Fusion Gourmet LLC", location: "United States" },
+  { text: '"They have great services with KYC and Robocall confirmation on top of the list. It has greatly helped in our order confirmation which used to be a hassle before but with Wixerp, it\'s been quite smooth."', author: "ALDO", location: "Pakistan" },
 ];
 
 export default function ShopifyReviews() {

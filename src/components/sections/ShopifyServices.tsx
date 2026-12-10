@@ -2,15 +2,15 @@ import { ArrowRight, ShoppingCart, Layers, Settings, Monitor, Wrench, Box, Brief
 import { Link } from 'react-router-dom';
 
 const cards = [
-  { title: "Store Setup, 30% off", desc: "Every Shopify service 30% off until 31 December 2026.", icon: ShoppingCart },
-  { title: "Shopify Development", desc: "New stores, redesigns, migrations and ongoing support from a Shopify Select Partner.", icon: ShoppingCart },
+  { title: "Store Setup, 30% off", desc: "Get every Shopify service at 30% off until 31 December 2026.", icon: ShoppingCart },
+  { title: "Shopify Development", desc: "New stores, redesigns, migrations, and ongoing support from a Shopify Select Partner.", icon: ShoppingCart },
   { title: "Shopify App Development", desc: "Public and custom Shopify apps from a team with 25+ apps on the App Store.", icon: Box },
-  { title: "Shopify Theme Development", desc: "Custom Online Store 2.0 themes that are fast and easy to edit.", icon: Monitor },
-  { title: "Shopify Custom App Development", desc: "Private apps built for your store: automation, integrations and admin tools.", icon: Settings },
-  { title: "Shopify Store Maintenance", desc: "Monthly fixes, updates and improvements for your Shopify store.", icon: Wrench },
-  { title: "Shopify Store Migration", desc: "Move to Shopify from WooCommerce, Magento or any platform, safely.", icon: ArrowRight },
-  { title: "Shopify Store Revamp", desc: "Redesign your Shopify store for a better look and more sales.", icon: Layers },
-  { title: "Shopify Plus Development", desc: "Checkout extensions, Functions, Flow, B2B and integrations for Plus stores.", icon: Briefcase },
+  { title: "Shopify Theme Development", desc: "Custom Online Store 2.0 themes that are fast, flexible, and easy to edit.", icon: Monitor },
+  { title: "Shopify Custom App Development", desc: "Private apps built for your store: automation, integrations, and admin tools.", icon: Settings },
+  { title: "Shopify Store Maintenance", desc: "Monthly fixes, updates, and improvements to keep your store running smoothly.", icon: Wrench },
+  { title: "Shopify Store Migration", desc: "Move to Shopify from WooCommerce, Magento, or any other platform — safely.", icon: ArrowRight },
+  { title: "Shopify Store Revamp", desc: "Redesign your Shopify store for a better look and, more importantly, more sales.", icon: Layers },
+  { title: "Shopify Plus Development", desc: "Checkout extensions, Functions, Flow, B2B, and integrations for Plus stores.", icon: Briefcase },
 ];
 
 export default function ShopifyServices() {
@@ -27,13 +27,13 @@ export default function ShopifyServices() {
           {cards.map((card, i) => (
             <div key={i} className="border border-line rounded-2xl p-6 flex flex-col justify-between hover:shadow-md transition-shadow bg-white">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center mb-4">
-                  <card.icon size={20} className="text-brand" />
+                <div className="w-10 h-10 rounded-xl bg-blue-light flex items-center justify-center mb-4">
+                  <card.icon size={20} className="text-blue-brand" />
                 </div>
                 <h3 className="text-[16px] font-bold text-ink mb-2">{card.title}</h3>
                 <p className="text-[13px] text-slate-text leading-relaxed mb-6">{card.desc}</p>
               </div>
-              <Link to="#" className="text-[13px] font-semibold text-brand flex items-center gap-1 hover:underline">
+              <Link to="#" className="text-[13px] font-semibold text-blue-brand flex items-center gap-1 hover:underline">
                 Learn more <ArrowRight size={14} />
               </Link>
             </div>
